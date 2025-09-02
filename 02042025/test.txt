@@ -1,0 +1,44 @@
+$inventory = [
+    "WarehouseA" => [
+        "Electronics" => [
+            "Laptop" => ["price" => 35000,"stock" => 35],
+            "Smartphone" => ["price" => 15000,"stock" => 70],
+        ],
+        "Clothing" => [
+            "Shirts" => ["price" => 350,"stock" => 170],
+            "Pants" => ["price" => 400,"stock" => 150],
+        ],
+    ],
+    "WarehouseB" => [
+        "Electronics" => [
+            "Laptop" => ["price" => 25000,"stock" => 45],
+            "Smartphone" => ["price" => 10000,"stock" => 9],
+        ],
+        "Clothing" => [
+            "Shirts" => ["price" => 300,"stock" => 170],
+            "Pants" => ["price" => 450,"stock" => 0],
+        ],
+    ],
+];
+
+
+What is the price of a Laptop in WarehouseA?
+How many Smartphones are in stock at WarehouseB?
+What is the stock level of Shirts in WarehouseA?
+What is the price of Pants in WarehouseB?
+Which warehouse has a higher stock of Laptops?
+Which warehouse has the cheaper Smartphone?
+Which warehouse has more Shirts in stock?
+Is there any warehouse that has 0 pants in stock?
+What is the total number of smartphones in stock across all warehouses?
+What is the average price of a laptop across all warehouses?
+What is the total value of the Laptop inventory in WarehouseA (price * stock)?
+What is the total value of the Clothing inventory in WarehouseB?
+What is the total number of shirts in all warehouses?
+What is the total value of all electronics in warehouse A?
+If a customer wants to buy 100 Smartphones, can either warehouse fulfill the order?
+Which warehouse has the least stock of smartphones?
+Are there any items in the inventory with a stock of 0?
+Is the price of laptops higher in warehouse A than warehouse B?
+Which warehouse has the highest total inventory value (sum of all product values)?
+If you wanted to purchase all the shirts available, how much would it cost?

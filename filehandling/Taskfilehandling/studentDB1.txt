@@ -1,0 +1,9 @@
+studentName : Suresh | StudentID : 1 | Subject : tamil-100,english-200,maths-400 | marks : physics-60,Chemistry-70
+studentName : Gopi   | StudentID : 2 | Subject : tamil-77,english-80,maths-90 | address : 636010 salem
+studentName : Prakash |StudentID : 3 | Subject : tamil-60,english-89,maths-70
+studentName : Aadhi   | StudentID : 4 | Subject : tamil-45,english-56,maths-36
+studentName : jayakumar| StudentID : 5 | Subject : tamil-50,english-90,maths-70
+
+
+studentName : gopi   | StudentID : 6 | Subject : tamil-70,english-40,maths-50
+

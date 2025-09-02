@@ -1,0 +1,81 @@
+body{
+    margin: 0px;;
+    padding: 0px;
+    color: black;
+}
+
+form{
+    margin-top: 100px;
+    width: 30%;
+    background: rgb(81, 145, 89);
+    /* height: 60vh; */
+    border-radius: 20px;
+    border: 2px solid gray;
+    margin: 100px auto;
+    /* padding-bottom: 40px; */
+    /* text-align: center; */
+}
+
+.label{
+    font-size: 20px;
+    width: 100px;
+    margin: 5px 0px;
+    /* padding: 5px; */
+    display: inline-block;
+    /* border: 1px solid orange; */
+}
+
+form input{
+    width: auto;
+    padding: 5px 10px;
+    font-size: 18px;
+    border-radius: 7PX;
+}
+
+
+
+/* .title{
+    width: 70%;
+} */
+
+.gender{
+    padding-left: 0px;
+    font-size: 18px;
+}
+
+/* option{
+    padding: 5px 10px;
+} */
+/* section{
+    padding/: 0px 50px;
+} */
+
+label{
+    padding: 0px 20px;
+}
+
+
+h1{
+    text-align: center;
+    text-transform: uppercase;
+    color: orangered;
+}
+
+
+#textarea{
+    width: 100%;
+    margin: 0px auto;
+    /* padding-top: 10px; */
+
+}
+
+
+button{
+    margin: 0px auto;
+    width: 100px;
+    text-align: center;
+}
+
+div{
+    text-align: center;
+}

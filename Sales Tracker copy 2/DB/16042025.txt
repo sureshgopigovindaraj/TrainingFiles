@@ -1,0 +1,2087 @@
+
+Setting environment for using XAMPP for Windows.
+Ajay G@DESKTOP-EHCCUNJ c:\xampp
+# mysql -u riit
+ERROR 1045 (28000): Access denied for user 'riit'@'localhost' (using password: NO)
+
+Ajay G@DESKTOP-EHCCUNJ c:\xampp
+# mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 9
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use sales_tracker
+Database changed
+MariaDB [sales_tracker]> show tables
+    -> ;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_details        |
+| order_details           |
+| product_category        |
+| product_details         |
++-------------------------+
+4 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> select * from product_category;
+Empty set (0.149 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (701, 'Clothing');
+ERROR 1054 (42S22): Unknown column 'category_id' in 'field list'
+MariaDB [sales_tracker]> INSERT INTO product_category (product_category_id, category) VALUES (701, 'Clothing');
+Query OK, 1 row affected (0.100 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (product_category_id, category) VALUES (702, 'Shoes'),
+    -> (703, 'Jewelry'),
+    ->  (704, 'Electronics'),
+    -> (705, 'Home & Kitche'Kitchen'Bye
+
+Ajay G@DESKTOP-EHCCUNJ c:\xampp
+# mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 10
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use sales_tracker;
+Database changed
+MariaDB [sales_tracker]> INSERT INTO product_category (product_category_id, category) VALUES (702, 'Shoes'),
+    -> (703, 'Jewelry'),
+    ->  (704, 'Electronics'),
+    ->  (705, 'Home & Kitchen'),
+    -> (706, 'Beauty & Personal Care');
+Query OK, 5 rows affected, 1 warning (0.219 sec)
+Records: 5  Duplicates: 0  Warnings: 1
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category) VALUES ('Food & Beverages'),
+    -> ('Books'),
+    -> ('Pet Supplies'),
+    -> ('Sports'),
+    -> ('Toys & Games'),
+    -> ('Baby & Childcare'),
+    -> ('Health & Wellness');
+Query OK, 7 rows affected (0.130 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category) VALUES ('Automotive Products'),
+    -> ('Household Cleaning'),
+    -> ('Electronics');
+ERROR 1062 (23000): Duplicate entry 'Electronics' for key 'category'
+MariaDB [sales_tracker]> INSERT INTO product_category (category) VALUES ('Automotive Products'),
+    -> ('Household Cleaning');
+Query OK, 2 rows affected (0.063 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+MariaDB [sales_tracker]> select * from product_category;
++---------------------+----------------------+
+| product_category_id | category             |
++---------------------+----------------------+
+|                 717 | Automotive Products  |
+|                 712 | Baby & Childcare     |
+|                 706 | Beauty & Personal Ca |
+|                 708 | Books                |
+|                 701 | Clothing             |
+|                 704 | Electronics          |
+|                 707 | Food & Beverages     |
+|                 713 | Health & Wellness    |
+|                 705 | Home & Kitchen       |
+|                 718 | Household Cleaning   |
+|                 703 | Jewelry              |
+|                 709 | Pet Supplies         |
+|                 702 | Shoes                |
+|                 710 | Sports               |
+|                 711 | Toys & Games         |
++---------------------+----------------------+
+15 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select * from product_category order by id;
+ERROR 1054 (42S22): Unknown column 'id' in 'order clause'
+MariaDB [sales_tracker]> select * from product_category order by product_category_id;
++---------------------+----------------------+
+| product_category_id | category             |
++---------------------+----------------------+
+|                 701 | Clothing             |
+|                 702 | Shoes                |
+|                 703 | Jewelry              |
+|                 704 | Electronics          |
+|                 705 | Home & Kitchen       |
+|                 706 | Beauty & Personal Ca |
+|                 707 | Food & Beverages     |
+|                 708 | Books                |
+|                 709 | Pet Supplies         |
+|                 710 | Sports               |
+|                 711 | Toys & Games         |
+|                 712 | Baby & Childcare     |
+|                 713 | Health & Wellness    |
+|                 717 | Automotive Products  |
+|                 718 | Household Cleaning   |
++---------------------+----------------------+
+15 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_details        |
+| order_details           |
+| product_category        |
+| product_details         |
++-------------------------+
+4 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> desc product_details;
++-----------------------+---------------+------+-----+---------+----------------+
+| Field                 | Type          | Null | Key | Default | Extra          |
++-----------------------+---------------+------+-----+---------+----------------+
+| product_id            | int(11)       | NO   | PRI | NULL    | auto_increment |
+| product_name          | varchar(25)   | NO   |     | NULL    |                |
+| description           | text          | YES  |     | NULL    |                |
+| price                 | decimal(10,2) | NO   |     | NULL    |                |
+| created               | date          | YES  |     | NULL    |                |
+| r_product_category_id | int(11)       | NO   | MUL | NULL    |                |
++-----------------------+---------------+------+-----+---------+----------------+
+6 rows in set (0.077 sec)
+
+MariaDB [sales_tracker]>
+
+
+
+Setting environment for using XAMPP for Windows.
+Ajay G@DESKTOP-EHCCUNJ c:\xampp
+# use sales_tracker
+'use' is not recognized as an internal or external command,
+operable program or batch file.
+
+Ajay G@DESKTOP-EHCCUNJ c:\xampp
+# mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 12
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use sales_tracker;
+Database changed
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_details        |
+| order_details           |
+| product_category        |
+| product_details         |
++-------------------------+
+4 rows in set (0.065 sec)
+
+MariaDB [sales_tracker]> desc customer_details;
++---------------+-------------------+------+-----+---------+----------------+
+| Field         | Type              | Null | Key | Default | Extra          |
++---------------+-------------------+------+-----+---------+----------------+
+| customer_id   | int(11)           | NO   | PRI | NULL    | auto_increment |
+| first_name    | varchar(25)       | NO   |     | NULL    |                |
+| last_name     | varchar(25)       | NO   |     | NULL    |                |
+| phone_number  | char(10)          | NO   | UNI | NULL    |                |
+| email_address | varchar(30)       | NO   |     | NULL    |                |
+| date_of_birth | date              | NO   |     | NULL    |                |
+| gender        | enum('m','f','o') | NO   |     | NULL    |                |
+| address       | text              | YES  |     | NULL    |                |
+| city          | varchar(25)       | YES  |     | NULL    |                |
+| state         | varchar(25)       | YES  |     | NULL    |                |
+| postel_number | int(11)           | YES  |     | NULL    |                |
+| country       | varchar(25)       | YES  |     | NULL    |                |
++---------------+-------------------+------+-----+---------+----------------+
+12 rows in set (0.118 sec)
+
+MariaDB [sales_tracker]> desc product_details;
++-----------------------+---------------+------+-----+---------+----------------+
+| Field                 | Type          | Null | Key | Default | Extra          |
++-----------------------+---------------+------+-----+---------+----------------+
+| product_id            | int(11)       | NO   | PRI | NULL    | auto_increment |
+| product_name          | varchar(25)   | NO   |     | NULL    |                |
+| description           | text          | YES  |     | NULL    |                |
+| price                 | decimal(10,2) | NO   |     | NULL    |                |
+| created               | date          | YES  |     | NULL    |                |
+| r_product_category_id | int(11)       | NO   | MUL | NULL    |                |
++-----------------------+---------------+------+-----+---------+----------------+
+6 rows in set (0.068 sec)
+
+MariaDB [sales_tracker]> desc order_details;
++---------------+-----------------------------------------+------+-----+---------+----------------+
+| Field         | Type                                    | Null | Key | Default | Extra          |
++---------------+-----------------------------------------+------+-----+---------+----------------+
+| order_id      | int(11)                                 | NO   | PRI | NULL    | auto_increment |
+| r_customer_id | int(11)                                 | NO   |     | NULL    |                |
+| r_product_id  | int(11)                                 | NO   |     | NULL    |                |
+| count         | int(11)                                 | YES  |     | 1       |                |
+| total_price   | decimal(10,3)                           | NO   |     | NULL    |                |
+| order_date    | date                                    | NO   |     | NULL    |                |
+| status        | enum('completed','pending','cancelled') | NO   |     | NULL    |                |
+| updated_date  | datetime                                | YES  |     | NULL    |                |
++---------------+-----------------------------------------+------+-----+---------+----------------+
+8 rows in set (0.057 sec)
+
+MariaDB [sales_tracker]> desc product_category;
++---------------------+-------------+------+-----+---------+----------------+
+| Field               | Type        | Null | Key | Default | Extra          |
++---------------------+-------------+------+-----+---------+----------------+
+| product_category_id | int(11)     | NO   | PRI | NULL    | auto_increment |
+| category            | varchar(40) | YES  | UNI | NULL    |                |
++---------------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.032 sec)
+
+MariaDB [sales_tracker]> alter table product_details add column stock_count int default 0;
+Query OK, 0 rows affected (0.271 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [sales_tracker]> desc  product_details;
++-----------------------+---------------+------+-----+---------+----------------+
+| Field                 | Type          | Null | Key | Default | Extra          |
++-----------------------+---------------+------+-----+---------+----------------+
+| product_id            | int(11)       | NO   | PRI | NULL    | auto_increment |
+| product_name          | varchar(25)   | NO   |     | NULL    |                |
+| description           | text          | YES  |     | NULL    |                |
+| price                 | decimal(10,2) | NO   |     | NULL    |                |
+| created               | date          | YES  |     | NULL    |                |
+| r_product_category_id | int(11)       | NO   | MUL | NULL    |                |
+| stock_count           | int(11)       | YES  |     | 0       |                |
++-----------------------+---------------+------+-----+---------+----------------+
+7 rows in set (0.045 sec)
+
+MariaDB [sales_tracker]> select * from Bye
+
+Ajay G@DESKTOP-EHCCUNJ c:\xampp
+# mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 13
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use sales_tracker;
+Database changed
+MariaDB [sales_tracker]> select * from product_details;
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+| product_id | product_name      | description                         | price    | created    | r_product_category_id | stock_count |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+|         46 | Men T-Shirt       | Cotton slim-fit T-shirt.            |   499.00 | 2025-04-16 |                   701 |           0 |
+|         47 | Women Dress       | Floral knee-length dress.           |   899.00 | 2025-04-16 |                   701 |           0 |
+|         48 | Running Shoes     | Lightweight jogging shoes.          |  1299.00 | 2025-04-16 |                   702 |           0 |
+|         49 | Casual Loafers    | Men's brown leather loafers.        |  1499.00 | 2025-04-16 |                   702 |           0 |
+|         50 | Gold Necklace     | 22K gold traditional necklace.      | 25499.00 | 2025-04-16 |                   703 |           0 |
+|         51 | Silver Ring       | 925 sterling silver ring.           |  1299.00 | 2025-04-16 |                   703 |           0 |
+|         52 | Smartphone        | 6.5 display, 128GB storage.         | 14999.00 | 2025-04-16 |                   704 |           0 |
+|         53 | Bluetooth Speaker | Waterproof, portable speaker.       |  2299.00 | 2025-04-16 |                   704 |           0 |
+|         54 | Mixer Grinder     | 750W heavy-duty motor.              |  2899.00 | 2025-04-16 |                   705 |           0 |
+|         55 | Cookware Set      | Non-stick 4-piece set.              |  1999.00 | 2025-04-16 |                   705 |           0 |
+|         56 | Face Wash         | Aloe vera face cleanser.            |   249.00 | 2025-04-16 |                   706 |           0 |
+|         57 | Body Lotion       | Moisturizing skin lotion.           |   299.00 | 2025-04-16 |                   706 |           0 |
+|         58 | Instant Noodles   | Spicy masala flavor.                |    45.00 | 2025-04-16 |                   707 |           0 |
+|         59 | Organic Juice     | 100% natural mixed fruit juice.     |   120.00 | 2025-04-16 |                   707 |           0 |
+|         60 | Novel - Fiction   | Mystery thriller best-seller.       |   399.00 | 2025-04-16 |                   708 |           0 |
+|         61 | Educational Book  | Class 10 Science guide.             |   350.00 | 2025-04-16 |                   708 |           0 |
+|         62 | Dog Food          | Chicken-flavored dry food.          |   799.00 | 2025-04-16 |                   709 |           0 |
+|         63 | Cat Toy Set       | Interactive toys for cats.          |   399.00 | 2025-04-16 |                   709 |           0 |
+|         64 | Cricket Bat       | Willow wood lightweight bat.        |  1599.00 | 2025-04-16 |                   710 |           0 |
+|         65 | Football          | FIFA standard size.                 |   999.00 | 2025-04-16 |                   710 |           0 |
+|         66 | Puzzle Game       | 3D puzzle with 1000 pieces.         |   599.00 | 2025-04-16 |                   711 |           0 |
+|         67 | Doll House        | Mini wooden doll house.             |  1999.00 | 2025-04-16 |                   711 |           0 |
+|         68 | Baby Diapers      | Pack of 56 XL size diapers.         |   799.00 | 2025-04-16 |                   712 |           0 |
+|         69 | Baby Shampoo      | Tear-free baby shampoo.             |   199.00 | 2025-04-16 |                   712 |           0 |
+|         70 | Multivitamin      | Daily health multivitamins.         |   499.00 | 2025-04-16 |                   713 |           0 |
+|         71 | Hand Sanitizer    | 70% alcohol sanitizer.              |   120.00 | 2025-04-16 |                   713 |           0 |
+|         72 | Car Shampoo       | Foaming car wash solution.          |   349.00 | 2025-04-16 |                   717 |           0 |
+|         73 | Car Perfume       | Dashboard fragrance diffuser.       |   199.00 | 2025-04-16 |                   717 |           0 |
+|         74 | Toilet Cleaner    | Strong disinfectant formula.        |   150.00 | 2025-04-16 |                   718 |           0 |
+|         75 | Floor Cleaner     | Lavender-scented 1L cleaner.        |   180.00 | 2025-04-16 |                   718 |           0 |
+|         76 | Women Jeans       | High-waist stretch jeans.           |  1099.00 | 2025-04-16 |                   701 |           0 |
+|         77 | Men Shorts        | Cotton cargo shorts.                |   799.00 | 2025-04-16 |                   701 |           0 |
+|         78 | Sports Shoes      | Anti-slip running shoes.            |  1599.00 | 2025-04-16 |                   702 |           0 |
+|         79 | Kids Sandals      | Velcro strap sandals.               |   499.00 | 2025-04-16 |                   702 |           0 |
+|         80 | Earrings          | Diamond stud earrings.              |  4999.00 | 2025-04-16 |                   703 |           0 |
+|         81 | Bracelet          | Gold-plated stylish bracelet.       |  1299.00 | 2025-04-16 |                   703 |           0 |
+|         82 | Smartwatch        | Fitness tracker with heart monitor. |  3299.00 | 2025-04-16 |                   704 |           0 |
+|         83 | Earbuds           | Wireless with charging case.        |  1899.00 | 2025-04-16 |                   704 |           0 |
+|         84 | Air Fryer         | Digital control air fryer.          |  4499.00 | 2025-04-16 |                   705 |           0 |
+|         85 | Coffee Maker      | 1.5L drip coffee machine.           |  2899.00 | 2025-04-16 |                   705 |           0 |
+|         86 | Face Cream        | Anti-aging cream 50ml.              |   599.00 | 2025-04-16 |                   706 |           0 |
+|         87 | Hair Serum        | Frizz control hair serum.           |   499.00 | 2025-04-16 |                   706 |           0 |
+|         88 | Cereal Box        | Multigrain breakfast cereal.        |   275.00 | 2025-04-16 |                   707 |           0 |
+|         89 | Cooking Oil       | Sunflower oil 1L.                   |   180.00 | 2025-04-16 |                   707 |           0 |
+|         90 | Comic Book        | Adventure comic for kids.           |   120.00 | 2025-04-16 |                   708 |           0 |
+|         91 | Exam Guide        | Competitive exam preparation.       |   599.00 | 2025-04-16 |                   708 |           0 |
+|         92 | Dog Collar        | Adjustable dog collar.              |   299.00 | 2025-04-16 |                   709 |           0 |
+|         93 | Pet Shampoo       | Mild shampoo for pets.              |   349.00 | 2025-04-16 |                   709 |           0 |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> update product_details set stock_count = 50;
+Query OK, 48 rows affected (0.107 sec)
+Rows matched: 48  Changed: 48  Warnings: 0
+
+MariaDB [sales_tracker]> select * from product_details;
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+| product_id | product_name      | description                         | price    | created    | r_product_category_id | stock_count |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+|         46 | Men T-Shirt       | Cotton slim-fit T-shirt.            |   499.00 | 2025-04-16 |                   701 |          50 |
+|         47 | Women Dress       | Floral knee-length dress.           |   899.00 | 2025-04-16 |                   701 |          50 |
+|         48 | Running Shoes     | Lightweight jogging shoes.          |  1299.00 | 2025-04-16 |                   702 |          50 |
+|         49 | Casual Loafers    | Men's brown leather loafers.        |  1499.00 | 2025-04-16 |                   702 |          50 |
+|         50 | Gold Necklace     | 22K gold traditional necklace.      | 25499.00 | 2025-04-16 |                   703 |          50 |
+|         51 | Silver Ring       | 925 sterling silver ring.           |  1299.00 | 2025-04-16 |                   703 |          50 |
+|         52 | Smartphone        | 6.5 display, 128GB storage.         | 14999.00 | 2025-04-16 |                   704 |          50 |
+|         53 | Bluetooth Speaker | Waterproof, portable speaker.       |  2299.00 | 2025-04-16 |                   704 |          50 |
+|         54 | Mixer Grinder     | 750W heavy-duty motor.              |  2899.00 | 2025-04-16 |                   705 |          50 |
+|         55 | Cookware Set      | Non-stick 4-piece set.              |  1999.00 | 2025-04-16 |                   705 |          50 |
+|         56 | Face Wash         | Aloe vera face cleanser.            |   249.00 | 2025-04-16 |                   706 |          50 |
+|         57 | Body Lotion       | Moisturizing skin lotion.           |   299.00 | 2025-04-16 |                   706 |          50 |
+|         58 | Instant Noodles   | Spicy masala flavor.                |    45.00 | 2025-04-16 |                   707 |          50 |
+|         59 | Organic Juice     | 100% natural mixed fruit juice.     |   120.00 | 2025-04-16 |                   707 |          50 |
+|         60 | Novel - Fiction   | Mystery thriller best-seller.       |   399.00 | 2025-04-16 |                   708 |          50 |
+|         61 | Educational Book  | Class 10 Science guide.             |   350.00 | 2025-04-16 |                   708 |          50 |
+|         62 | Dog Food          | Chicken-flavored dry food.          |   799.00 | 2025-04-16 |                   709 |          50 |
+|         63 | Cat Toy Set       | Interactive toys for cats.          |   399.00 | 2025-04-16 |                   709 |          50 |
+|         64 | Cricket Bat       | Willow wood lightweight bat.        |  1599.00 | 2025-04-16 |                   710 |          50 |
+|         65 | Football          | FIFA standard size.                 |   999.00 | 2025-04-16 |                   710 |          50 |
+|         66 | Puzzle Game       | 3D puzzle with 1000 pieces.         |   599.00 | 2025-04-16 |                   711 |          50 |
+|         67 | Doll House        | Mini wooden doll house.             |  1999.00 | 2025-04-16 |                   711 |          50 |
+|         68 | Baby Diapers      | Pack of 56 XL size diapers.         |   799.00 | 2025-04-16 |                   712 |          50 |
+|         69 | Baby Shampoo      | Tear-free baby shampoo.             |   199.00 | 2025-04-16 |                   712 |          50 |
+|         70 | Multivitamin      | Daily health multivitamins.         |   499.00 | 2025-04-16 |                   713 |          50 |
+|         71 | Hand Sanitizer    | 70% alcohol sanitizer.              |   120.00 | 2025-04-16 |                   713 |          50 |
+|         72 | Car Shampoo       | Foaming car wash solution.          |   349.00 | 2025-04-16 |                   717 |          50 |
+|         73 | Car Perfume       | Dashboard fragrance diffuser.       |   199.00 | 2025-04-16 |                   717 |          50 |
+|         74 | Toilet Cleaner    | Strong disinfectant formula.        |   150.00 | 2025-04-16 |                   718 |          50 |
+|         75 | Floor Cleaner     | Lavender-scented 1L cleaner.        |   180.00 | 2025-04-16 |                   718 |          50 |
+|         76 | Women Jeans       | High-waist stretch jeans.           |  1099.00 | 2025-04-16 |                   701 |          50 |
+|         77 | Men Shorts        | Cotton cargo shorts.                |   799.00 | 2025-04-16 |                   701 |          50 |
+|         78 | Sports Shoes      | Anti-slip running shoes.            |  1599.00 | 2025-04-16 |                   702 |          50 |
+|         79 | Kids Sandals      | Velcro strap sandals.               |   499.00 | 2025-04-16 |                   702 |          50 |
+|         80 | Earrings          | Diamond stud earrings.              |  4999.00 | 2025-04-16 |                   703 |          50 |
+|         81 | Bracelet          | Gold-plated stylish bracelet.       |  1299.00 | 2025-04-16 |                   703 |          50 |
+|         82 | Smartwatch        | Fitness tracker with heart monitor. |  3299.00 | 2025-04-16 |                   704 |          50 |
+|         83 | Earbuds           | Wireless with charging case.        |  1899.00 | 2025-04-16 |                   704 |          50 |
+|         84 | Air Fryer         | Digital control air fryer.          |  4499.00 | 2025-04-16 |                   705 |          50 |
+|         85 | Coffee Maker      | 1.5L drip coffee machine.           |  2899.00 | 2025-04-16 |                   705 |          50 |
+|         86 | Face Cream        | Anti-aging cream 50ml.              |   599.00 | 2025-04-16 |                   706 |          50 |
+|         87 | Hair Serum        | Frizz control hair serum.           |   499.00 | 2025-04-16 |                   706 |          50 |
+|         88 | Cereal Box        | Multigrain breakfast cereal.        |   275.00 | 2025-04-16 |                   707 |          50 |
+|         89 | Cooking Oil       | Sunflower oil 1L.                   |   180.00 | 2025-04-16 |                   707 |          50 |
+|         90 | Comic Book        | Adventure comic for kids.           |   120.00 | 2025-04-16 |                   708 |          50 |
+|         91 | Exam Guide        | Competitive exam preparation.       |   599.00 | 2025-04-16 |                   708 |          50 |
+|         92 | Dog Collar        | Adjustable dog collar.              |   299.00 | 2025-04-16 |                   709 |          50 |
+|         93 | Pet Shampoo       | Mild shampoo for pets.              |   349.00 | 2025-04-16 |                   709 |          50 |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+48 rows in set (0.003 sec)
+
+MariaDB [sales_tracker]> update product_details set stock_count = (stock_count+76) where product_id %3 == 0;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '= 0' at line 1
+MariaDB [sales_tracker]> update product_details set stock_count = (stock_count+76) where product_id %3 =0;
+Query OK, 16 rows affected (0.096 sec)
+Rows matched: 16  Changed: 16  Warnings: 0
+
+MariaDB [sales_tracker]> select * from product_details;
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+| product_id | product_name      | description                         | price    | created    | r_product_category_id | stock_count |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+|         46 | Men T-Shirt       | Cotton slim-fit T-shirt.            |   499.00 | 2025-04-16 |                   701 |          50 |
+|         47 | Women Dress       | Floral knee-length dress.           |   899.00 | 2025-04-16 |                   701 |          50 |
+|         48 | Running Shoes     | Lightweight jogging shoes.          |  1299.00 | 2025-04-16 |                   702 |         126 |
+|         49 | Casual Loafers    | Men's brown leather loafers.        |  1499.00 | 2025-04-16 |                   702 |          50 |
+|         50 | Gold Necklace     | 22K gold traditional necklace.      | 25499.00 | 2025-04-16 |                   703 |          50 |
+|         51 | Silver Ring       | 925 sterling silver ring.           |  1299.00 | 2025-04-16 |                   703 |         126 |
+|         52 | Smartphone        | 6.5 display, 128GB storage.         | 14999.00 | 2025-04-16 |                   704 |          50 |
+|         53 | Bluetooth Speaker | Waterproof, portable speaker.       |  2299.00 | 2025-04-16 |                   704 |          50 |
+|         54 | Mixer Grinder     | 750W heavy-duty motor.              |  2899.00 | 2025-04-16 |                   705 |         126 |
+|         55 | Cookware Set      | Non-stick 4-piece set.              |  1999.00 | 2025-04-16 |                   705 |          50 |
+|         56 | Face Wash         | Aloe vera face cleanser.            |   249.00 | 2025-04-16 |                   706 |          50 |
+|         57 | Body Lotion       | Moisturizing skin lotion.           |   299.00 | 2025-04-16 |                   706 |         126 |
+|         58 | Instant Noodles   | Spicy masala flavor.                |    45.00 | 2025-04-16 |                   707 |          50 |
+|         59 | Organic Juice     | 100% natural mixed fruit juice.     |   120.00 | 2025-04-16 |                   707 |          50 |
+|         60 | Novel - Fiction   | Mystery thriller best-seller.       |   399.00 | 2025-04-16 |                   708 |         126 |
+|         61 | Educational Book  | Class 10 Science guide.             |   350.00 | 2025-04-16 |                   708 |          50 |
+|         62 | Dog Food          | Chicken-flavored dry food.          |   799.00 | 2025-04-16 |                   709 |          50 |
+|         63 | Cat Toy Set       | Interactive toys for cats.          |   399.00 | 2025-04-16 |                   709 |         126 |
+|         64 | Cricket Bat       | Willow wood lightweight bat.        |  1599.00 | 2025-04-16 |                   710 |          50 |
+|         65 | Football          | FIFA standard size.                 |   999.00 | 2025-04-16 |                   710 |          50 |
+|         66 | Puzzle Game       | 3D puzzle with 1000 pieces.         |   599.00 | 2025-04-16 |                   711 |         126 |
+|         67 | Doll House        | Mini wooden doll house.             |  1999.00 | 2025-04-16 |                   711 |          50 |
+|         68 | Baby Diapers      | Pack of 56 XL size diapers.         |   799.00 | 2025-04-16 |                   712 |          50 |
+|         69 | Baby Shampoo      | Tear-free baby shampoo.             |   199.00 | 2025-04-16 |                   712 |         126 |
+|         70 | Multivitamin      | Daily health multivitamins.         |   499.00 | 2025-04-16 |                   713 |          50 |
+|         71 | Hand Sanitizer    | 70% alcohol sanitizer.              |   120.00 | 2025-04-16 |                   713 |          50 |
+|         72 | Car Shampoo       | Foaming car wash solution.          |   349.00 | 2025-04-16 |                   717 |         126 |
+|         73 | Car Perfume       | Dashboard fragrance diffuser.       |   199.00 | 2025-04-16 |                   717 |          50 |
+|         74 | Toilet Cleaner    | Strong disinfectant formula.        |   150.00 | 2025-04-16 |                   718 |          50 |
+|         75 | Floor Cleaner     | Lavender-scented 1L cleaner.        |   180.00 | 2025-04-16 |                   718 |         126 |
+|         76 | Women Jeans       | High-waist stretch jeans.           |  1099.00 | 2025-04-16 |                   701 |          50 |
+|         77 | Men Shorts        | Cotton cargo shorts.                |   799.00 | 2025-04-16 |                   701 |          50 |
+|         78 | Sports Shoes      | Anti-slip running shoes.            |  1599.00 | 2025-04-16 |                   702 |         126 |
+|         79 | Kids Sandals      | Velcro strap sandals.               |   499.00 | 2025-04-16 |                   702 |          50 |
+|         80 | Earrings          | Diamond stud earrings.              |  4999.00 | 2025-04-16 |                   703 |          50 |
+|         81 | Bracelet          | Gold-plated stylish bracelet.       |  1299.00 | 2025-04-16 |                   703 |         126 |
+|         82 | Smartwatch        | Fitness tracker with heart monitor. |  3299.00 | 2025-04-16 |                   704 |          50 |
+|         83 | Earbuds           | Wireless with charging case.        |  1899.00 | 2025-04-16 |                   704 |          50 |
+|         84 | Air Fryer         | Digital control air fryer.          |  4499.00 | 2025-04-16 |                   705 |         126 |
+|         85 | Coffee Maker      | 1.5L drip coffee machine.           |  2899.00 | 2025-04-16 |                   705 |          50 |
+|         86 | Face Cream        | Anti-aging cream 50ml.              |   599.00 | 2025-04-16 |                   706 |          50 |
+|         87 | Hair Serum        | Frizz control hair serum.           |   499.00 | 2025-04-16 |                   706 |         126 |
+|         88 | Cereal Box        | Multigrain breakfast cereal.        |   275.00 | 2025-04-16 |                   707 |          50 |
+|         89 | Cooking Oil       | Sunflower oil 1L.                   |   180.00 | 2025-04-16 |                   707 |          50 |
+|         90 | Comic Book        | Adventure comic for kids.           |   120.00 | 2025-04-16 |                   708 |         126 |
+|         91 | Exam Guide        | Competitive exam preparation.       |   599.00 | 2025-04-16 |                   708 |          50 |
+|         92 | Dog Collar        | Adjustable dog collar.              |   299.00 | 2025-04-16 |                   709 |          50 |
+|         93 | Pet Shampoo       | Mild shampoo for pets.              |   349.00 | 2025-04-16 |                   709 |         126 |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> update product_details set stock_count = (stock_count+120) where product_id %2 == 0;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '= 0' at line 1
+MariaDB [sales_tracker]> update product_details set stock_count = (stock_count+120) where product_id %2 = 0;
+Query OK, 24 rows affected (0.064 sec)
+Rows matched: 24  Changed: 24  Warnings: 0
+
+MariaDB [sales_tracker]> update product_details set stock_count = (stock_count+187) where product_id %4 = 0;
+Query OK, 12 rows affected (0.053 sec)
+Rows matched: 12  Changed: 12  Warnings: 0
+
+MariaDB [sales_tracker]> select * from product_details;
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+| product_id | product_name      | description                         | price    | created    | r_product_category_id | stock_count |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+|         46 | Men T-Shirt       | Cotton slim-fit T-shirt.            |   499.00 | 2025-04-16 |                   701 |         170 |
+|         47 | Women Dress       | Floral knee-length dress.           |   899.00 | 2025-04-16 |                   701 |          50 |
+|         48 | Running Shoes     | Lightweight jogging shoes.          |  1299.00 | 2025-04-16 |                   702 |         433 |
+|         49 | Casual Loafers    | Men's brown leather loafers.        |  1499.00 | 2025-04-16 |                   702 |          50 |
+|         50 | Gold Necklace     | 22K gold traditional necklace.      | 25499.00 | 2025-04-16 |                   703 |         170 |
+|         51 | Silver Ring       | 925 sterling silver ring.           |  1299.00 | 2025-04-16 |                   703 |         126 |
+|         52 | Smartphone        | 6.5 display, 128GB storage.         | 14999.00 | 2025-04-16 |                   704 |         357 |
+|         53 | Bluetooth Speaker | Waterproof, portable speaker.       |  2299.00 | 2025-04-16 |                   704 |          50 |
+|         54 | Mixer Grinder     | 750W heavy-duty motor.              |  2899.00 | 2025-04-16 |                   705 |         246 |
+|         55 | Cookware Set      | Non-stick 4-piece set.              |  1999.00 | 2025-04-16 |                   705 |          50 |
+|         56 | Face Wash         | Aloe vera face cleanser.            |   249.00 | 2025-04-16 |                   706 |         357 |
+|         57 | Body Lotion       | Moisturizing skin lotion.           |   299.00 | 2025-04-16 |                   706 |         126 |
+|         58 | Instant Noodles   | Spicy masala flavor.                |    45.00 | 2025-04-16 |                   707 |         170 |
+|         59 | Organic Juice     | 100% natural mixed fruit juice.     |   120.00 | 2025-04-16 |                   707 |          50 |
+|         60 | Novel - Fiction   | Mystery thriller best-seller.       |   399.00 | 2025-04-16 |                   708 |         433 |
+|         61 | Educational Book  | Class 10 Science guide.             |   350.00 | 2025-04-16 |                   708 |          50 |
+|         62 | Dog Food          | Chicken-flavored dry food.          |   799.00 | 2025-04-16 |                   709 |         170 |
+|         63 | Cat Toy Set       | Interactive toys for cats.          |   399.00 | 2025-04-16 |                   709 |         126 |
+|         64 | Cricket Bat       | Willow wood lightweight bat.        |  1599.00 | 2025-04-16 |                   710 |         357 |
+|         65 | Football          | FIFA standard size.                 |   999.00 | 2025-04-16 |                   710 |          50 |
+|         66 | Puzzle Game       | 3D puzzle with 1000 pieces.         |   599.00 | 2025-04-16 |                   711 |         246 |
+|         67 | Doll House        | Mini wooden doll house.             |  1999.00 | 2025-04-16 |                   711 |          50 |
+|         68 | Baby Diapers      | Pack of 56 XL size diapers.         |   799.00 | 2025-04-16 |                   712 |         357 |
+|         69 | Baby Shampoo      | Tear-free baby shampoo.             |   199.00 | 2025-04-16 |                   712 |         126 |
+|         70 | Multivitamin      | Daily health multivitamins.         |   499.00 | 2025-04-16 |                   713 |         170 |
+|         71 | Hand Sanitizer    | 70% alcohol sanitizer.              |   120.00 | 2025-04-16 |                   713 |          50 |
+|         72 | Car Shampoo       | Foaming car wash solution.          |   349.00 | 2025-04-16 |                   717 |         433 |
+|         73 | Car Perfume       | Dashboard fragrance diffuser.       |   199.00 | 2025-04-16 |                   717 |          50 |
+|         74 | Toilet Cleaner    | Strong disinfectant formula.        |   150.00 | 2025-04-16 |                   718 |         170 |
+|         75 | Floor Cleaner     | Lavender-scented 1L cleaner.        |   180.00 | 2025-04-16 |                   718 |         126 |
+|         76 | Women Jeans       | High-waist stretch jeans.           |  1099.00 | 2025-04-16 |                   701 |         357 |
+|         77 | Men Shorts        | Cotton cargo shorts.                |   799.00 | 2025-04-16 |                   701 |          50 |
+|         78 | Sports Shoes      | Anti-slip running shoes.            |  1599.00 | 2025-04-16 |                   702 |         246 |
+|         79 | Kids Sandals      | Velcro strap sandals.               |   499.00 | 2025-04-16 |                   702 |          50 |
+|         80 | Earrings          | Diamond stud earrings.              |  4999.00 | 2025-04-16 |                   703 |         357 |
+|         81 | Bracelet          | Gold-plated stylish bracelet.       |  1299.00 | 2025-04-16 |                   703 |         126 |
+|         82 | Smartwatch        | Fitness tracker with heart monitor. |  3299.00 | 2025-04-16 |                   704 |         170 |
+|         83 | Earbuds           | Wireless with charging case.        |  1899.00 | 2025-04-16 |                   704 |          50 |
+|         84 | Air Fryer         | Digital control air fryer.          |  4499.00 | 2025-04-16 |                   705 |         433 |
+|         85 | Coffee Maker      | 1.5L drip coffee machine.           |  2899.00 | 2025-04-16 |                   705 |          50 |
+|         86 | Face Cream        | Anti-aging cream 50ml.              |   599.00 | 2025-04-16 |                   706 |         170 |
+|         87 | Hair Serum        | Frizz control hair serum.           |   499.00 | 2025-04-16 |                   706 |         126 |
+|         88 | Cereal Box        | Multigrain breakfast cereal.        |   275.00 | 2025-04-16 |                   707 |         357 |
+|         89 | Cooking Oil       | Sunflower oil 1L.                   |   180.00 | 2025-04-16 |                   707 |          50 |
+|         90 | Comic Book        | Adventure comic for kids.           |   120.00 | 2025-04-16 |                   708 |         246 |
+|         91 | Exam Guide        | Competitive exam preparation.       |   599.00 | 2025-04-16 |                   708 |          50 |
+|         92 | Dog Collar        | Adjustable dog collar.              |   299.00 | 2025-04-16 |                   709 |         357 |
+|         93 | Pet Shampoo       | Mild shampoo for pets.              |   349.00 | 2025-04-16 |                   709 |         126 |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> update product_details set stock_count = (stock_count+56) where product_id %5 =0;
+Query OK, 9 rows affected (0.054 sec)
+Rows matched: 9  Changed: 9  Warnings: 0
+
+MariaDB [sales_tracker]> update product_details set stock_count = (stock_count+10) where product_id %6 =0;
+Query OK, 8 rows affected (0.064 sec)
+Rows matched: 8  Changed: 8  Warnings: 0
+
+MariaDB [sales_tracker]> select * from product_details;
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+| product_id | product_name      | description                         | price    | created    | r_product_category_id | stock_count |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+|         46 | Men T-Shirt       | Cotton slim-fit T-shirt.            |   499.00 | 2025-04-16 |                   701 |         170 |
+|         47 | Women Dress       | Floral knee-length dress.           |   899.00 | 2025-04-16 |                   701 |          50 |
+|         48 | Running Shoes     | Lightweight jogging shoes.          |  1299.00 | 2025-04-16 |                   702 |         443 |
+|         49 | Casual Loafers    | Men's brown leather loafers.        |  1499.00 | 2025-04-16 |                   702 |          50 |
+|         50 | Gold Necklace     | 22K gold traditional necklace.      | 25499.00 | 2025-04-16 |                   703 |         226 |
+|         51 | Silver Ring       | 925 sterling silver ring.           |  1299.00 | 2025-04-16 |                   703 |         126 |
+|         52 | Smartphone        | 6.5 display, 128GB storage.         | 14999.00 | 2025-04-16 |                   704 |         357 |
+|         53 | Bluetooth Speaker | Waterproof, portable speaker.       |  2299.00 | 2025-04-16 |                   704 |          50 |
+|         54 | Mixer Grinder     | 750W heavy-duty motor.              |  2899.00 | 2025-04-16 |                   705 |         256 |
+|         55 | Cookware Set      | Non-stick 4-piece set.              |  1999.00 | 2025-04-16 |                   705 |         106 |
+|         56 | Face Wash         | Aloe vera face cleanser.            |   249.00 | 2025-04-16 |                   706 |         357 |
+|         57 | Body Lotion       | Moisturizing skin lotion.           |   299.00 | 2025-04-16 |                   706 |         126 |
+|         58 | Instant Noodles   | Spicy masala flavor.                |    45.00 | 2025-04-16 |                   707 |         170 |
+|         59 | Organic Juice     | 100% natural mixed fruit juice.     |   120.00 | 2025-04-16 |                   707 |          50 |
+|         60 | Novel - Fiction   | Mystery thriller best-seller.       |   399.00 | 2025-04-16 |                   708 |         499 |
+|         61 | Educational Book  | Class 10 Science guide.             |   350.00 | 2025-04-16 |                   708 |          50 |
+|         62 | Dog Food          | Chicken-flavored dry food.          |   799.00 | 2025-04-16 |                   709 |         170 |
+|         63 | Cat Toy Set       | Interactive toys for cats.          |   399.00 | 2025-04-16 |                   709 |         126 |
+|         64 | Cricket Bat       | Willow wood lightweight bat.        |  1599.00 | 2025-04-16 |                   710 |         357 |
+|         65 | Football          | FIFA standard size.                 |   999.00 | 2025-04-16 |                   710 |         106 |
+|         66 | Puzzle Game       | 3D puzzle with 1000 pieces.         |   599.00 | 2025-04-16 |                   711 |         256 |
+|         67 | Doll House        | Mini wooden doll house.             |  1999.00 | 2025-04-16 |                   711 |          50 |
+|         68 | Baby Diapers      | Pack of 56 XL size diapers.         |   799.00 | 2025-04-16 |                   712 |         357 |
+|         69 | Baby Shampoo      | Tear-free baby shampoo.             |   199.00 | 2025-04-16 |                   712 |         126 |
+|         70 | Multivitamin      | Daily health multivitamins.         |   499.00 | 2025-04-16 |                   713 |         226 |
+|         71 | Hand Sanitizer    | 70% alcohol sanitizer.              |   120.00 | 2025-04-16 |                   713 |          50 |
+|         72 | Car Shampoo       | Foaming car wash solution.          |   349.00 | 2025-04-16 |                   717 |         443 |
+|         73 | Car Perfume       | Dashboard fragrance diffuser.       |   199.00 | 2025-04-16 |                   717 |          50 |
+|         74 | Toilet Cleaner    | Strong disinfectant formula.        |   150.00 | 2025-04-16 |                   718 |         170 |
+|         75 | Floor Cleaner     | Lavender-scented 1L cleaner.        |   180.00 | 2025-04-16 |                   718 |         182 |
+|         76 | Women Jeans       | High-waist stretch jeans.           |  1099.00 | 2025-04-16 |                   701 |         357 |
+|         77 | Men Shorts        | Cotton cargo shorts.                |   799.00 | 2025-04-16 |                   701 |          50 |
+|         78 | Sports Shoes      | Anti-slip running shoes.            |  1599.00 | 2025-04-16 |                   702 |         256 |
+|         79 | Kids Sandals      | Velcro strap sandals.               |   499.00 | 2025-04-16 |                   702 |          50 |
+|         80 | Earrings          | Diamond stud earrings.              |  4999.00 | 2025-04-16 |                   703 |         413 |
+|         81 | Bracelet          | Gold-plated stylish bracelet.       |  1299.00 | 2025-04-16 |                   703 |         126 |
+|         82 | Smartwatch        | Fitness tracker with heart monitor. |  3299.00 | 2025-04-16 |                   704 |         170 |
+|         83 | Earbuds           | Wireless with charging case.        |  1899.00 | 2025-04-16 |                   704 |          50 |
+|         84 | Air Fryer         | Digital control air fryer.          |  4499.00 | 2025-04-16 |                   705 |         443 |
+|         85 | Coffee Maker      | 1.5L drip coffee machine.           |  2899.00 | 2025-04-16 |                   705 |         106 |
+|         86 | Face Cream        | Anti-aging cream 50ml.              |   599.00 | 2025-04-16 |                   706 |         170 |
+|         87 | Hair Serum        | Frizz control hair serum.           |   499.00 | 2025-04-16 |                   706 |         126 |
+|         88 | Cereal Box        | Multigrain breakfast cereal.        |   275.00 | 2025-04-16 |                   707 |         357 |
+|         89 | Cooking Oil       | Sunflower oil 1L.                   |   180.00 | 2025-04-16 |                   707 |          50 |
+|         90 | Comic Book        | Adventure comic for kids.           |   120.00 | 2025-04-16 |                   708 |         312 |
+|         91 | Exam Guide        | Competitive exam preparation.       |   599.00 | 2025-04-16 |                   708 |          50 |
+|         92 | Dog Collar        | Adjustable dog collar.              |   299.00 | 2025-04-16 |                   709 |         357 |
+|         93 | Pet Shampoo       | Mild shampoo for pets.              |   349.00 | 2025-04-16 |                   709 |         126 |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select * from order_details;
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+| order_id | r_customer_id | r_product_id | count | total_price | order_date | status    | updated_date |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+|        1 |           101 |          701 |     2 |     998.000 | 2025-04-15 | completed | NULL         |
+|        2 |           102 |          703 |     1 |   25499.000 | 2025-04-10 | pending   | NULL         |
+|        3 |           103 |          706 |     3 |     747.000 | 2025-04-01 | completed | NULL         |
+|        4 |           104 |          709 |     5 |    3995.000 | 2025-04-14 | cancelled | NULL         |
+|        5 |           105 |          711 |     2 |    1598.000 | 2025-04-12 | completed | NULL         |
+|        6 |           106 |          710 |     3 |    2997.000 | 2025-04-03 | completed | NULL         |
+|        7 |           107 |          707 |     1 |     299.000 | 2025-04-08 | pending   | NULL         |
+|        8 |           108 |          702 |     4 |    5396.000 | 2025-04-10 | completed | NULL         |
+|        9 |           109 |          718 |     2 |     720.000 | 2025-04-05 | cancelled | NULL         |
+|       10 |           110 |          704 |     1 |    2299.000 | 2025-04-02 | completed | NULL         |
+|       11 |           111 |          705 |     1 |    1999.000 | 2025-04-07 | completed | NULL         |
+|       12 |           112 |          705 |     3 |    5997.000 | 2025-04-06 | pending   | NULL         |
+|       13 |           113 |          703 |     2 |    2598.000 | 2025-04-09 | cancelled | NULL         |
+|       14 |           114 |          709 |     4 |    1596.000 | 2025-04-11 | pending   | NULL         |
+|       15 |           115 |          710 |     2 |    1998.000 | 2025-04-13 | completed | NULL         |
+|       16 |           116 |          701 |     3 |    1497.000 | 2025-04-04 | completed | NULL         |
+|       17 |           117 |          703 |     1 |     899.000 | 2025-04-02 | completed | NULL         |
+|       18 |           118 |          717 |     2 |    4598.000 | 2025-04-06 | pending   | NULL         |
+|       19 |           119 |          705 |     5 |    9995.000 | 2025-04-07 | cancelled | NULL         |
+|       20 |           120 |          706 |     2 |     598.000 | 2025-04-12 | completed | NULL         |
+|       21 |           121 |          704 |     3 |    6897.000 | 2025-04-08 | completed | NULL         |
+|       22 |           122 |          718 |     4 |    1440.000 | 2025-04-03 | pending   | NULL         |
+|       23 |           123 |          702 |     2 |    2598.000 | 2025-04-10 | completed | NULL         |
+|       24 |           124 |          717 |     3 |    9597.000 | 2025-04-09 | completed | NULL         |
+|       25 |           125 |          705 |     1 |     799.000 | 2025-04-05 | completed | NULL         |
+|       26 |           126 |          709 |     4 |    1596.000 | 2025-04-14 | pending   | NULL         |
+|       27 |           127 |          701 |     1 |     499.000 | 2025-04-07 | completed | NULL         |
+|       28 |           128 |          712 |     5 |    2250.000 | 2025-04-02 | completed | NULL         |
+|       29 |           129 |          710 |     2 |    3998.000 | 2025-04-15 | completed | NULL         |
+|       30 |           130 |          704 |     1 |    2299.000 | 2025-04-04 | pending   | NULL         |
+|       31 |           131 |          706 |     3 |     747.000 | 2025-04-02 | completed | NULL         |
+|       32 |           132 |          711 |     4 |    2396.000 | 2025-04-08 | completed | NULL         |
+|       33 |           133 |          712 |     2 |     398.000 | 2025-04-06 | pending   | NULL         |
+|       34 |           134 |          718 |     1 |     360.000 | 2025-04-11 | cancelled | NULL         |
+|       35 |           135 |          710 |     5 |    9995.000 | 2025-04-09 | completed | NULL         |
+|       36 |           136 |          713 |     3 |    5997.000 | 2025-04-10 | pending   | NULL         |
+|       37 |           137 |          702 |     2 |    1298.000 | 2025-04-05 | completed | NULL         |
+|       38 |           138 |          705 |     2 |    1598.000 | 2025-04-03 | cancelled | NULL         |
+|       39 |           139 |          706 |     1 |     249.000 | 2025-04-14 | completed | NULL         |
+|       40 |           140 |          712 |     4 |    1596.000 | 2025-04-06 | completed | NULL         |
+|       41 |           141 |          709 |     5 |    1995.000 | 2025-04-15 | pending   | NULL         |
+|       42 |           142 |          711 |     2 |    1198.000 | 2025-04-02 | completed | NULL         |
+|       43 |           143 |          707 |     3 |     897.000 | 2025-04-07 | pending   | NULL         |
+|       44 |           144 |          706 |     2 |     499.000 | 2025-04-04 | completed | NULL         |
+|       45 |           145 |          705 |     4 |    3196.000 | 2025-04-13 | completed | NULL         |
+|       46 |           146 |          704 |     1 |    2299.000 | 2025-04-15 | pending   | NULL         |
+|       47 |           147 |          711 |     5 |    1995.000 | 2025-04-11 | cancelled | NULL         |
+|       48 |           148 |          703 |     3 |    2697.000 | 2025-04-09 | completed | NULL         |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select product_name, category, count( r_product_id),count(r_customer_id),sum(total_price),(total_price*(3/100)),;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1MariaDB [sales_tracker]> select product_name, category from order_details as od INNER JOIN product_category as pc ON od.r_product_id = pcproduct_id;
+ERROR 1054 (42S22): Unknown column 'product_name' in 'field list'
+MariaDB [sales_tracker]> select order_id product_name from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id;
++--------------+
+| product_name |
++--------------+
+|            1 |
+|            2 |
+|            3 |
+|            4 |
+|            5 |
+|            6 |
+|            7 |
+|            8 |
+|            9 |
+|           10 |
+|           11 |
+|           12 |
+|           13 |
+|           14 |
+|           15 |
+|           16 |
+|           17 |
+|           18 |
+|           19 |
+|           20 |
+|           21 |
+|           22 |
+|           23 |
+|           24 |
+|           25 |
+|           26 |
+|           27 |
+|           28 |
+|           29 |
+|           30 |
+|           31 |
+|           32 |
+|           33 |
+|           34 |
+|           35 |
+|           36 |
+|           37 |
+|           38 |
+|           39 |
+|           40 |
+|           41 |
+|           42 |
+|           43 |
+|           44 |
+|           45 |
+|           46 |
+|           47 |
+|           48 |
++--------------+
+48 rows in set (0.028 sec)
+
+MariaDB [sales_tracker]> select order_id,product_name from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id;
++----------+--------------+
+| order_id | product_name |
++----------+--------------+
+|        1 | NULL         |
+|        2 | NULL         |
+|        3 | NULL         |
+|        4 | NULL         |
+|        5 | NULL         |
+|        6 | NULL         |
+|        7 | NULL         |
+|        8 | NULL         |
+|        9 | NULL         |
+|       10 | NULL         |
+|       11 | NULL         |
+|       12 | NULL         |
+|       13 | NULL         |
+|       14 | NULL         |
+|       15 | NULL         |
+|       16 | NULL         |
+|       17 | NULL         |
+|       18 | NULL         |
+|       19 | NULL         |
+|       20 | NULL         |
+|       21 | NULL         |
+|       22 | NULL         |
+|       23 | NULL         |
+|       24 | NULL         |
+|       25 | NULL         |
+|       26 | NULL         |
+|       27 | NULL         |
+|       28 | NULL         |
+|       29 | NULL         |
+|       30 | NULL         |
+|       31 | NULL         |
+|       32 | NULL         |
+|       33 | NULL         |
+|       34 | NULL         |
+|       35 | NULL         |
+|       36 | NULL         |
+|       37 | NULL         |
+|       38 | NULL         |
+|       39 | NULL         |
+|       40 | NULL         |
+|       41 | NULL         |
+|       42 | NULL         |
+|       43 | NULL         |
+|       44 | NULL         |
+|       45 | NULL         |
+|       46 | NULL         |
+|       47 | NULL         |
+|       48 | NULL         |
++----------+--------------+
+48 rows in set (0.015 sec)
+
+MariaDB [sales_tracker]> update order_details set
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1MariaDB [sales_tracker]>  select * from order_details;
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+| order_id | r_customer_id | r_product_id | count | total_price | order_date | status    | updated_date |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+|        1 |           101 |          701 |     2 |     998.000 | 2025-04-15 | completed | NULL         |
+|        2 |           102 |          703 |     1 |   25499.000 | 2025-04-10 | pending   | NULL         |
+|        3 |           103 |          706 |     3 |     747.000 | 2025-04-01 | completed | NULL         |
+|        4 |           104 |          709 |     5 |    3995.000 | 2025-04-14 | cancelled | NULL         |
+|        5 |           105 |          711 |     2 |    1598.000 | 2025-04-12 | completed | NULL         |
+|        6 |           106 |          710 |     3 |    2997.000 | 2025-04-03 | completed | NULL         |
+|        7 |           107 |          707 |     1 |     299.000 | 2025-04-08 | pending   | NULL         |
+|        8 |           108 |          702 |     4 |    5396.000 | 2025-04-10 | completed | NULL         |
+|        9 |           109 |          718 |     2 |     720.000 | 2025-04-05 | cancelled | NULL         |
+|       10 |           110 |          704 |     1 |    2299.000 | 2025-04-02 | completed | NULL         |
+|       11 |           111 |          705 |     1 |    1999.000 | 2025-04-07 | completed | NULL         |
+|       12 |           112 |          705 |     3 |    5997.000 | 2025-04-06 | pending   | NULL         |
+|       13 |           113 |          703 |     2 |    2598.000 | 2025-04-09 | cancelled | NULL         |
+|       14 |           114 |          709 |     4 |    1596.000 | 2025-04-11 | pending   | NULL         |
+|       15 |           115 |          710 |     2 |    1998.000 | 2025-04-13 | completed | NULL         |
+|       16 |           116 |          701 |     3 |    1497.000 | 2025-04-04 | completed | NULL         |
+|       17 |           117 |          703 |     1 |     899.000 | 2025-04-02 | completed | NULL         |
+|       18 |           118 |          717 |     2 |    4598.000 | 2025-04-06 | pending   | NULL         |
+|       19 |           119 |          705 |     5 |    9995.000 | 2025-04-07 | cancelled | NULL         |
+|       20 |           120 |          706 |     2 |     598.000 | 2025-04-12 | completed | NULL         |
+|       21 |           121 |          704 |     3 |    6897.000 | 2025-04-08 | completed | NULL         |
+|       22 |           122 |          718 |     4 |    1440.000 | 2025-04-03 | pending   | NULL         |
+|       23 |           123 |          702 |     2 |    2598.000 | 2025-04-10 | completed | NULL         |
+|       24 |           124 |          717 |     3 |    9597.000 | 2025-04-09 | completed | NULL         |
+|       25 |           125 |          705 |     1 |     799.000 | 2025-04-05 | completed | NULL         |
+|       26 |           126 |          709 |     4 |    1596.000 | 2025-04-14 | pending   | NULL         |
+|       27 |           127 |          701 |     1 |     499.000 | 2025-04-07 | completed | NULL         |
+|       28 |           128 |          712 |     5 |    2250.000 | 2025-04-02 | completed | NULL         |
+|       29 |           129 |          710 |     2 |    3998.000 | 2025-04-15 | completed | NULL         |
+|       30 |           130 |          704 |     1 |    2299.000 | 2025-04-04 | pending   | NULL         |
+|       31 |           131 |          706 |     3 |     747.000 | 2025-04-02 | completed | NULL         |
+|       32 |           132 |          711 |     4 |    2396.000 | 2025-04-08 | completed | NULL         |
+|       33 |           133 |          712 |     2 |     398.000 | 2025-04-06 | pending   | NULL         |
+|       34 |           134 |          718 |     1 |     360.000 | 2025-04-11 | cancelled | NULL         |
+|       35 |           135 |          710 |     5 |    9995.000 | 2025-04-09 | completed | NULL         |
+|       36 |           136 |          713 |     3 |    5997.000 | 2025-04-10 | pending   | NULL         |
+|       37 |           137 |          702 |     2 |    1298.000 | 2025-04-05 | completed | NULL         |
+|       38 |           138 |          705 |     2 |    1598.000 | 2025-04-03 | cancelled | NULL         |
+|       39 |           139 |          706 |     1 |     249.000 | 2025-04-14 | completed | NULL         |
+|       40 |           140 |          712 |     4 |    1596.000 | 2025-04-06 | completed | NULL         |
+|       41 |           141 |          709 |     5 |    1995.000 | 2025-04-15 | pending   | NULL         |
+|       42 |           142 |          711 |     2 |    1198.000 | 2025-04-02 | completed | NULL         |
+|       43 |           143 |          707 |     3 |     897.000 | 2025-04-07 | pending   | NULL         |
+|       44 |           144 |          706 |     2 |     499.000 | 2025-04-04 | completed | NULL         |
+|       45 |           145 |          705 |     4 |    3196.000 | 2025-04-13 | completed | NULL         |
+|       46 |           146 |          704 |     1 |    2299.000 | 2025-04-15 | pending   | NULL         |
+|       47 |           147 |          711 |     5 |    1995.000 | 2025-04-11 | cancelled | NULL         |
+|       48 |           148 |          703 |     3 |    2697.000 | 2025-04-09 | completed | NULL         |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> update order_details set r_product_id = (r_product_id-655);
+Query OK, 48 rows affected (0.049 sec)
+Rows matched: 48  Changed: 48  Warnings: 0
+
+MariaDB [sales_tracker]>  select * from order_details;
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+| order_id | r_customer_id | r_product_id | count | total_price | order_date | status    | updated_date |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+|        1 |           101 |           46 |     2 |     998.000 | 2025-04-15 | completed | NULL         |
+|        2 |           102 |           48 |     1 |   25499.000 | 2025-04-10 | pending   | NULL         |
+|        3 |           103 |           51 |     3 |     747.000 | 2025-04-01 | completed | NULL         |
+|        4 |           104 |           54 |     5 |    3995.000 | 2025-04-14 | cancelled | NULL         |
+|        5 |           105 |           56 |     2 |    1598.000 | 2025-04-12 | completed | NULL         |
+|        6 |           106 |           55 |     3 |    2997.000 | 2025-04-03 | completed | NULL         |
+|        7 |           107 |           52 |     1 |     299.000 | 2025-04-08 | pending   | NULL         |
+|        8 |           108 |           47 |     4 |    5396.000 | 2025-04-10 | completed | NULL         |
+|        9 |           109 |           63 |     2 |     720.000 | 2025-04-05 | cancelled | NULL         |
+|       10 |           110 |           49 |     1 |    2299.000 | 2025-04-02 | completed | NULL         |
+|       11 |           111 |           50 |     1 |    1999.000 | 2025-04-07 | completed | NULL         |
+|       12 |           112 |           50 |     3 |    5997.000 | 2025-04-06 | pending   | NULL         |
+|       13 |           113 |           48 |     2 |    2598.000 | 2025-04-09 | cancelled | NULL         |
+|       14 |           114 |           54 |     4 |    1596.000 | 2025-04-11 | pending   | NULL         |
+|       15 |           115 |           55 |     2 |    1998.000 | 2025-04-13 | completed | NULL         |
+|       16 |           116 |           46 |     3 |    1497.000 | 2025-04-04 | completed | NULL         |
+|       17 |           117 |           48 |     1 |     899.000 | 2025-04-02 | completed | NULL         |
+|       18 |           118 |           62 |     2 |    4598.000 | 2025-04-06 | pending   | NULL         |
+|       19 |           119 |           50 |     5 |    9995.000 | 2025-04-07 | cancelled | NULL         |
+|       20 |           120 |           51 |     2 |     598.000 | 2025-04-12 | completed | NULL         |
+|       21 |           121 |           49 |     3 |    6897.000 | 2025-04-08 | completed | NULL         |
+|       22 |           122 |           63 |     4 |    1440.000 | 2025-04-03 | pending   | NULL         |
+|       23 |           123 |           47 |     2 |    2598.000 | 2025-04-10 | completed | NULL         |
+|       24 |           124 |           62 |     3 |    9597.000 | 2025-04-09 | completed | NULL         |
+|       25 |           125 |           50 |     1 |     799.000 | 2025-04-05 | completed | NULL         |
+|       26 |           126 |           54 |     4 |    1596.000 | 2025-04-14 | pending   | NULL         |
+|       27 |           127 |           46 |     1 |     499.000 | 2025-04-07 | completed | NULL         |
+|       28 |           128 |           57 |     5 |    2250.000 | 2025-04-02 | completed | NULL         |
+|       29 |           129 |           55 |     2 |    3998.000 | 2025-04-15 | completed | NULL         |
+|       30 |           130 |           49 |     1 |    2299.000 | 2025-04-04 | pending   | NULL         |
+|       31 |           131 |           51 |     3 |     747.000 | 2025-04-02 | completed | NULL         |
+|       32 |           132 |           56 |     4 |    2396.000 | 2025-04-08 | completed | NULL         |
+|       33 |           133 |           57 |     2 |     398.000 | 2025-04-06 | pending   | NULL         |
+|       34 |           134 |           63 |     1 |     360.000 | 2025-04-11 | cancelled | NULL         |
+|       35 |           135 |           55 |     5 |    9995.000 | 2025-04-09 | completed | NULL         |
+|       36 |           136 |           58 |     3 |    5997.000 | 2025-04-10 | pending   | NULL         |
+|       37 |           137 |           47 |     2 |    1298.000 | 2025-04-05 | completed | NULL         |
+|       38 |           138 |           50 |     2 |    1598.000 | 2025-04-03 | cancelled | NULL         |
+|       39 |           139 |           51 |     1 |     249.000 | 2025-04-14 | completed | NULL         |
+|       40 |           140 |           57 |     4 |    1596.000 | 2025-04-06 | completed | NULL         |
+|       41 |           141 |           54 |     5 |    1995.000 | 2025-04-15 | pending   | NULL         |
+|       42 |           142 |           56 |     2 |    1198.000 | 2025-04-02 | completed | NULL         |
+|       43 |           143 |           52 |     3 |     897.000 | 2025-04-07 | pending   | NULL         |
+|       44 |           144 |           51 |     2 |     499.000 | 2025-04-04 | completed | NULL         |
+|       45 |           145 |           50 |     4 |    3196.000 | 2025-04-13 | completed | NULL         |
+|       46 |           146 |           49 |     1 |    2299.000 | 2025-04-15 | pending   | NULL         |
+|       47 |           147 |           56 |     5 |    1995.000 | 2025-04-11 | cancelled | NULL         |
+|       48 |           148 |           48 |     3 |    2697.000 | 2025-04-09 | completed | NULL         |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select order_id,product_name from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id;
++----------+-----------------+
+| order_id | product_name    |
++----------+-----------------+
+|        1 | Men T-Shirt     |
+|        2 | Running Shoes   |
+|        3 | Silver Ring     |
+|        4 | Mixer Grinder   |
+|        5 | Face Wash       |
+|        6 | Cookware Set    |
+|        7 | Smartphone      |
+|        8 | Women Dress     |
+|        9 | Cat Toy Set     |
+|       10 | Casual Loafers  |
+|       11 | Gold Necklace   |
+|       12 | Gold Necklace   |
+|       13 | Running Shoes   |
+|       14 | Mixer Grinder   |
+|       15 | Cookware Set    |
+|       16 | Men T-Shirt     |
+|       17 | Running Shoes   |
+|       18 | Dog Food        |
+|       19 | Gold Necklace   |
+|       20 | Silver Ring     |
+|       21 | Casual Loafers  |
+|       22 | Cat Toy Set     |
+|       23 | Women Dress     |
+|       24 | Dog Food        |
+|       25 | Gold Necklace   |
+|       26 | Mixer Grinder   |
+|       27 | Men T-Shirt     |
+|       28 | Body Lotion     |
+|       29 | Cookware Set    |
+|       30 | Casual Loafers  |
+|       31 | Silver Ring     |
+|       32 | Face Wash       |
+|       33 | Body Lotion     |
+|       34 | Cat Toy Set     |
+|       35 | Cookware Set    |
+|       36 | Instant Noodles |
+|       37 | Women Dress     |
+|       38 | Gold Necklace   |
+|       39 | Silver Ring     |
+|       40 | Body Lotion     |
+|       41 | Mixer Grinder   |
+|       42 | Face Wash       |
+|       43 | Smartphone      |
+|       44 | Silver Ring     |
+|       45 | Gold Necklace   |
+|       46 | Casual Loafers  |
+|       47 | Face Wash       |
+|       48 | Running Shoes   |
++----------+-----------------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]>  select * from order_details;
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+| order_id | r_customer_id | r_product_id | count | total_price | order_date | status    | updated_date |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+|        1 |           101 |           46 |     2 |     998.000 | 2025-04-15 | completed | NULL         |
+|        2 |           102 |           48 |     1 |   25499.000 | 2025-04-10 | pending   | NULL         |
+|        3 |           103 |           51 |     3 |     747.000 | 2025-04-01 | completed | NULL         |
+|        4 |           104 |           54 |     5 |    3995.000 | 2025-04-14 | cancelled | NULL         |
+|        5 |           105 |           56 |     2 |    1598.000 | 2025-04-12 | completed | NULL         |
+|        6 |           106 |           55 |     3 |    2997.000 | 2025-04-03 | completed | NULL         |
+|        7 |           107 |           52 |     1 |     299.000 | 2025-04-08 | pending   | NULL         |
+|        8 |           108 |           47 |     4 |    5396.000 | 2025-04-10 | completed | NULL         |
+|        9 |           109 |           63 |     2 |     720.000 | 2025-04-05 | cancelled | NULL         |
+|       10 |           110 |           49 |     1 |    2299.000 | 2025-04-02 | completed | NULL         |
+|       11 |           111 |           50 |     1 |    1999.000 | 2025-04-07 | completed | NULL         |
+|       12 |           112 |           50 |     3 |    5997.000 | 2025-04-06 | pending   | NULL         |
+|       13 |           113 |           48 |     2 |    2598.000 | 2025-04-09 | cancelled | NULL         |
+|       14 |           114 |           54 |     4 |    1596.000 | 2025-04-11 | pending   | NULL         |
+|       15 |           115 |           55 |     2 |    1998.000 | 2025-04-13 | completed | NULL         |
+|       16 |           116 |           46 |     3 |    1497.000 | 2025-04-04 | completed | NULL         |
+|       17 |           117 |           48 |     1 |     899.000 | 2025-04-02 | completed | NULL         |
+|       18 |           118 |           62 |     2 |    4598.000 | 2025-04-06 | pending   | NULL         |
+|       19 |           119 |           50 |     5 |    9995.000 | 2025-04-07 | cancelled | NULL         |
+|       20 |           120 |           51 |     2 |     598.000 | 2025-04-12 | completed | NULL         |
+|       21 |           121 |           49 |     3 |    6897.000 | 2025-04-08 | completed | NULL         |
+|       22 |           122 |           63 |     4 |    1440.000 | 2025-04-03 | pending   | NULL         |
+|       23 |           123 |           47 |     2 |    2598.000 | 2025-04-10 | completed | NULL         |
+|       24 |           124 |           62 |     3 |    9597.000 | 2025-04-09 | completed | NULL         |
+|       25 |           125 |           50 |     1 |     799.000 | 2025-04-05 | completed | NULL         |
+|       26 |           126 |           54 |     4 |    1596.000 | 2025-04-14 | pending   | NULL         |
+|       27 |           127 |           46 |     1 |     499.000 | 2025-04-07 | completed | NULL         |
+|       28 |           128 |           57 |     5 |    2250.000 | 2025-04-02 | completed | NULL         |
+|       29 |           129 |           55 |     2 |    3998.000 | 2025-04-15 | completed | NULL         |
+|       30 |           130 |           49 |     1 |    2299.000 | 2025-04-04 | pending   | NULL         |
+|       31 |           131 |           51 |     3 |     747.000 | 2025-04-02 | completed | NULL         |
+|       32 |           132 |           56 |     4 |    2396.000 | 2025-04-08 | completed | NULL         |
+|       33 |           133 |           57 |     2 |     398.000 | 2025-04-06 | pending   | NULL         |
+|       34 |           134 |           63 |     1 |     360.000 | 2025-04-11 | cancelled | NULL         |
+|       35 |           135 |           55 |     5 |    9995.000 | 2025-04-09 | completed | NULL         |
+|       36 |           136 |           58 |     3 |    5997.000 | 2025-04-10 | pending   | NULL         |
+|       37 |           137 |           47 |     2 |    1298.000 | 2025-04-05 | completed | NULL         |
+|       38 |           138 |           50 |     2 |    1598.000 | 2025-04-03 | cancelled | NULL         |
+|       39 |           139 |           51 |     1 |     249.000 | 2025-04-14 | completed | NULL         |
+|       40 |           140 |           57 |     4 |    1596.000 | 2025-04-06 | completed | NULL         |
+|       41 |           141 |           54 |     5 |    1995.000 | 2025-04-15 | pending   | NULL         |
+|       42 |           142 |           56 |     2 |    1198.000 | 2025-04-02 | completed | NULL         |
+|       43 |           143 |           52 |     3 |     897.000 | 2025-04-07 | pending   | NULL         |
+|       44 |           144 |           51 |     2 |     499.000 | 2025-04-04 | completed | NULL         |
+|       45 |           145 |           50 |     4 |    3196.000 | 2025-04-13 | completed | NULL         |
+|       46 |           146 |           49 |     1 |    2299.000 | 2025-04-15 | pending   | NULL         |
+|       47 |           147 |           56 |     5 |    1995.000 | 2025-04-11 | cancelled | NULL         |
+|       48 |           148 |           48 |     3 |    2697.000 | 2025-04-09 | completed | NULL         |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select order_id,product_name from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id group by product_name;
++----------+-----------------+
+| order_id | product_name    |
++----------+-----------------+
+|       28 | Body Lotion     |
+|       10 | Casual Loafers  |
+|        9 | Cat Toy Set     |
+|        6 | Cookware Set    |
+|       18 | Dog Food        |
+|        5 | Face Wash       |
+|       11 | Gold Necklace   |
+|       36 | Instant Noodles |
+|        1 | Men T-Shirt     |
+|        4 | Mixer Grinder   |
+|        2 | Running Shoes   |
+|        3 | Silver Ring     |
+|        7 | Smartphone      |
+|        8 | Women Dress     |
++----------+-----------------+
+14 rows in set (0.018 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id group by product_name;
++-----------------+-----------------+
+| count(order_id) | product_name    |
++-----------------+-----------------+
+|               3 | Body Lotion     |
+|               4 | Casual Loafers  |
+|               3 | Cat Toy Set     |
+|               4 | Cookware Set    |
+|               2 | Dog Food        |
+|               4 | Face Wash       |
+|               6 | Gold Necklace   |
+|               1 | Instant Noodles |
+|               3 | Men T-Shirt     |
+|               4 | Mixer Grinder   |
+|               4 | Running Shoes   |
+|               5 | Silver Ring     |
+|               2 | Smartphone      |
+|               3 | Women Dress     |
++-----------------+-----------------+
+14 rows in set (0.033 sec)
+
+MariaDB [sales_tracker]> select sum(count(order_id),product_name from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id group by product_name);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'product_name from order_details as od LEFT JOIN product_details as pd ON od.r...' at line 1
+MariaDB [sales_tracker]> select sum(count(order_id),product_name from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id group by product_name);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'product_name from order_details as od LEFT JOIN product_details as pd ON od.r...' at line 1
+MariaDB [sales_tracker]> select sum(count(order_id)),product_name from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id group by product_name;
+ERROR 1111 (HY000): Invalid use of group function
+MariaDB [sales_tracker]> select count(order_id),product_name from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id group by product_name;
++-----------------+-----------------+
+| count(order_id) | product_name    |
++-----------------+-----------------+
+|               3 | Body Lotion     |
+|               4 | Casual Loafers  |
+|               3 | Cat Toy Set     |
+|               4 | Cookware Set    |
+|               2 | Dog Food        |
+|               4 | Face Wash       |
+|               6 | Gold Necklace   |
+|               1 | Instant Noodles |
+|               3 | Men T-Shirt     |
+|               4 | Mixer Grinder   |
+|               4 | Running Shoes   |
+|               5 | Silver Ring     |
+|               2 | Smartphone      |
+|               3 | Women Dress     |
++-----------------+-----------------+
+14 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select order_id,product_name,category from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id group by product_name LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_cat...' at line 1
+MariaDB [sales_tracker]> select order_id,product_name,category from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id group LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_cat...' at line 1
+MariaDB [sales_tracker]> select order_id,product_name,category from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id group LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_cat...' at line 1
+MariaDB [sales_tracker]> select order_id,product_name,category from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id group LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_cat...' at line 1
+MariaDB [sales_tracker]> desc order_details;
++---------------+-----------------------------------------+------+-----+---------+----------------+
+| Field         | Type                                    | Null | Key | Default | Extra          |
++---------------+-----------------------------------------+------+-----+---------+----------------+
+| order_id      | int(11)                                 | NO   | PRI | NULL    | auto_increment |
+| r_customer_id | int(11)                                 | NO   |     | NULL    |                |
+| r_product_id  | int(11)                                 | NO   |     | NULL    |                |
+| count         | int(11)                                 | YES  |     | 1       |                |
+| total_price   | decimal(10,3)                           | NO   |     | NULL    |                |
+| order_date    | date                                    | NO   |     | NULL    |                |
+| status        | enum('completed','pending','cancelled') | NO   |     | NULL    |                |
+| updated_date  | datetime                                | YES  |     | NULL    |                |
++---------------+-----------------------------------------+------+-----+---------+----------------+
+8 rows in set (0.072 sec)
+
+MariaDB [sales_tracker]> desc product_details;
++-----------------------+---------------+------+-----+---------+----------------+
+| Field                 | Type          | Null | Key | Default | Extra          |
++-----------------------+---------------+------+-----+---------+----------------+
+| product_id            | int(11)       | NO   | PRI | NULL    | auto_increment |
+| product_name          | varchar(25)   | NO   |     | NULL    |                |
+| description           | text          | YES  |     | NULL    |                |
+| price                 | decimal(10,2) | NO   |     | NULL    |                |
+| created               | date          | YES  |     | NULL    |                |
+| r_product_category_id | int(11)       | NO   | MUL | NULL    |                |
+| stock_count           | int(11)       | YES  |     | 0       |                |
++-----------------------+---------------+------+-----+---------+----------------+
+7 rows in set (0.058 sec)
+
+MariaDB [sales_tracker]> desc product_category;
++---------------------+-------------+------+-----+---------+----------------+
+| Field               | Type        | Null | Key | Default | Extra          |
++---------------------+-------------+------+-----+---------+----------------+
+| product_category_id | int(11)     | NO   | PRI | NULL    | auto_increment |
+| category            | varchar(40) | YES  | UNI | NULL    |                |
++---------------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.034 sec)
+
+MariaDB [sales_tracker]> desc customer_details;
++---------------+-------------------+------+-----+---------+----------------+
+| Field         | Type              | Null | Key | Default | Extra          |
++---------------+-------------------+------+-----+---------+----------------+
+| customer_id   | int(11)           | NO   | PRI | NULL    | auto_increment |
+| first_name    | varchar(25)       | NO   |     | NULL    |                |
+| last_name     | varchar(25)       | NO   |     | NULL    |                |
+| phone_number  | char(10)          | NO   | UNI | NULL    |                |
+| email_address | varchar(30)       | NO   |     | NULL    |                |
+| date_of_birth | date              | NO   |     | NULL    |                |
+| gender        | enum('m','f','o') | NO   |     | NULL    |                |
+| address       | text              | YES  |     | NULL    |                |
+| city          | varchar(25)       | YES  |     | NULL    |                |
+| state         | varchar(25)       | YES  |     | NULL    |                |
+| postel_number | int(11)           | YES  |     | NULL    |                |
+| country       | varchar(25)       | YES  |     | NULL    |                |
++---------------+-------------------+------+-----+---------+----------------+
+12 rows in set (0.067 sec)
+
+MariaDB [sales_tracker]> select * from product_details as pd LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id;
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+---------------------+------------------------+
+| product_id | product_name      | description                         | price    | created    | r_product_category_id | stock_count | product_category_id | category               |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+---------------------+------------------------+
+|         46 | Men T-Shirt       | Cotton slim-fit T-shirt.            |   499.00 | 2025-04-16 |                   701 |         170 |                 701 | Clothing               |
+|         47 | Women Dress       | Floral knee-length dress.           |   899.00 | 2025-04-16 |                   701 |          50 |                 701 | Clothing               |
+|         48 | Running Shoes     | Lightweight jogging shoes.          |  1299.00 | 2025-04-16 |                   702 |         443 |                 702 | Shoes                  |
+|         49 | Casual Loafers    | Men's brown leather loafers.        |  1499.00 | 2025-04-16 |                   702 |          50 |                 702 | Shoes                  |
+|         50 | Gold Necklace     | 22K gold traditional necklace.      | 25499.00 | 2025-04-16 |                   703 |         226 |                 703 | Jewelry                |
+|         51 | Silver Ring       | 925 sterling silver ring.           |  1299.00 | 2025-04-16 |                   703 |         126 |                 703 | Jewelry                |
+|         52 | Smartphone        | 6.5 display, 128GB storage.         | 14999.00 | 2025-04-16 |                   704 |         357 |                 704 | Electronics            |
+|         53 | Bluetooth Speaker | Waterproof, portable speaker.       |  2299.00 | 2025-04-16 |                   704 |          50 |                 704 | Electronics            |
+|         54 | Mixer Grinder     | 750W heavy-duty motor.              |  2899.00 | 2025-04-16 |                   705 |         256 |                 705 | Home & Kitchen         |
+|         55 | Cookware Set      | Non-stick 4-piece set.              |  1999.00 | 2025-04-16 |                   705 |         106 |                 705 | Home & Kitchen         |
+|         56 | Face Wash         | Aloe vera face cleanser.            |   249.00 | 2025-04-16 |                   706 |         357 |                 706 | Beauty & Personal Care |
+|         57 | Body Lotion       | Moisturizing skin lotion.           |   299.00 | 2025-04-16 |                   706 |         126 |                 706 | Beauty & Personal Care |
+|         58 | Instant Noodles   | Spicy masala flavor.                |    45.00 | 2025-04-16 |                   707 |         170 |                 707 | Food & Beverages       |
+|         59 | Organic Juice     | 100% natural mixed fruit juice.     |   120.00 | 2025-04-16 |                   707 |          50 |                 707 | Food & Beverages       |
+|         60 | Novel - Fiction   | Mystery thriller best-seller.       |   399.00 | 2025-04-16 |                   708 |         499 |                 708 | Books                  |
+|         61 | Educational Book  | Class 10 Science guide.             |   350.00 | 2025-04-16 |                   708 |          50 |                 708 | Books                  |
+|         62 | Dog Food          | Chicken-flavored dry food.          |   799.00 | 2025-04-16 |                   709 |         170 |                 709 | Pet Supplies           |
+|         63 | Cat Toy Set       | Interactive toys for cats.          |   399.00 | 2025-04-16 |                   709 |         126 |                 709 | Pet Supplies           |
+|         64 | Cricket Bat       | Willow wood lightweight bat.        |  1599.00 | 2025-04-16 |                   710 |         357 |                 710 | Sports                 |
+|         65 | Football          | FIFA standard size.                 |   999.00 | 2025-04-16 |                   710 |         106 |                 710 | Sports                 |
+|         66 | Puzzle Game       | 3D puzzle with 1000 pieces.         |   599.00 | 2025-04-16 |                   711 |         256 |                 711 | Toys & Games           |
+|         67 | Doll House        | Mini wooden doll house.             |  1999.00 | 2025-04-16 |                   711 |          50 |                 711 | Toys & Games           |
+|         68 | Baby Diapers      | Pack of 56 XL size diapers.         |   799.00 | 2025-04-16 |                   712 |         357 |                 712 | Baby & Childcare       |
+|         69 | Baby Shampoo      | Tear-free baby shampoo.             |   199.00 | 2025-04-16 |                   712 |         126 |                 712 | Baby & Childcare       |
+|         70 | Multivitamin      | Daily health multivitamins.         |   499.00 | 2025-04-16 |                   713 |         226 |                 713 | Health & Wellness      |
+|         71 | Hand Sanitizer    | 70% alcohol sanitizer.              |   120.00 | 2025-04-16 |                   713 |          50 |                 713 | Health & Wellness      |
+|         72 | Car Shampoo       | Foaming car wash solution.          |   349.00 | 2025-04-16 |                   717 |         443 |                 717 | Automotive Products    |
+|         73 | Car Perfume       | Dashboard fragrance diffuser.       |   199.00 | 2025-04-16 |                   717 |          50 |                 717 | Automotive Products    |
+|         74 | Toilet Cleaner    | Strong disinfectant formula.        |   150.00 | 2025-04-16 |                   718 |         170 |                 718 | Household Cleaning     |
+|         75 | Floor Cleaner     | Lavender-scented 1L cleaner.        |   180.00 | 2025-04-16 |                   718 |         182 |                 718 | Household Cleaning     |
+|         76 | Women Jeans       | High-waist stretch jeans.           |  1099.00 | 2025-04-16 |                   701 |         357 |                 701 | Clothing               |
+|         77 | Men Shorts        | Cotton cargo shorts.                |   799.00 | 2025-04-16 |                   701 |          50 |                 701 | Clothing               |
+|         78 | Sports Shoes      | Anti-slip running shoes.            |  1599.00 | 2025-04-16 |                   702 |         256 |                 702 | Shoes                  |
+|         79 | Kids Sandals      | Velcro strap sandals.               |   499.00 | 2025-04-16 |                   702 |          50 |                 702 | Shoes                  |
+|         80 | Earrings          | Diamond stud earrings.              |  4999.00 | 2025-04-16 |                   703 |         413 |                 703 | Jewelry                |
+|         81 | Bracelet          | Gold-plated stylish bracelet.       |  1299.00 | 2025-04-16 |                   703 |         126 |                 703 | Jewelry                |
+|         82 | Smartwatch        | Fitness tracker with heart monitor. |  3299.00 | 2025-04-16 |                   704 |         170 |                 704 | Electronics            |
+|         83 | Earbuds           | Wireless with charging case.        |  1899.00 | 2025-04-16 |                   704 |          50 |                 704 | Electronics            |
+|         84 | Air Fryer         | Digital control air fryer.          |  4499.00 | 2025-04-16 |                   705 |         443 |                 705 | Home & Kitchen         |
+|         85 | Coffee Maker      | 1.5L drip coffee machine.           |  2899.00 | 2025-04-16 |                   705 |         106 |                 705 | Home & Kitchen         |
+|         86 | Face Cream        | Anti-aging cream 50ml.              |   599.00 | 2025-04-16 |                   706 |         170 |                 706 | Beauty & Personal Care |
+|         87 | Hair Serum        | Frizz control hair serum.           |   499.00 | 2025-04-16 |                   706 |         126 |                 706 | Beauty & Personal Care |
+|         88 | Cereal Box        | Multigrain breakfast cereal.        |   275.00 | 2025-04-16 |                   707 |         357 |                 707 | Food & Beverages       |
+|         89 | Cooking Oil       | Sunflower oil 1L.                   |   180.00 | 2025-04-16 |                   707 |          50 |                 707 | Food & Beverages       |
+|         90 | Comic Book        | Adventure comic for kids.           |   120.00 | 2025-04-16 |                   708 |         312 |                 708 | Books                  |
+|         91 | Exam Guide        | Competitive exam preparation.       |   599.00 | 2025-04-16 |                   708 |          50 |                 708 | Books                  |
+|         92 | Dog Collar        | Adjustable dog collar.              |   299.00 | 2025-04-16 |                   709 |         357 |                 709 | Pet Supplies           |
+|         93 | Pet Shampoo       | Mild shampoo for pets.              |   349.00 | 2025-04-16 |                   709 |         126 |                 709 | Pet Supplies           |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+---------------------+------------------------+
+48 rows in set (0.003 sec)
+
+MariaDB [sales_tracker]> select * from product_details as pd LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id;
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+---------------------+------------------------+
+| product_id | product_name      | description                         | price    | created    | r_product_category_id | stock_count | product_category_id | category               |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+---------------------+------------------------+
+|         46 | Men T-Shirt       | Cotton slim-fit T-shirt.            |   499.00 | 2025-04-16 |                   701 |         170 |                 701 | Clothing               |
+|         47 | Women Dress       | Floral knee-length dress.           |   899.00 | 2025-04-16 |                   701 |          50 |                 701 | Clothing               |
+|         48 | Running Shoes     | Lightweight jogging shoes.          |  1299.00 | 2025-04-16 |                   702 |         443 |                 702 | Shoes                  |
+|         49 | Casual Loafers    | Men's brown leather loafers.        |  1499.00 | 2025-04-16 |                   702 |          50 |                 702 | Shoes                  |
+|         50 | Gold Necklace     | 22K gold traditional necklace.      | 25499.00 | 2025-04-16 |                   703 |         226 |                 703 | Jewelry                |
+|         51 | Silver Ring       | 925 sterling silver ring.           |  1299.00 | 2025-04-16 |                   703 |         126 |                 703 | Jewelry                |
+|         52 | Smartphone        | 6.5 display, 128GB storage.         | 14999.00 | 2025-04-16 |                   704 |         357 |                 704 | Electronics            |
+|         53 | Bluetooth Speaker | Waterproof, portable speaker.       |  2299.00 | 2025-04-16 |                   704 |          50 |                 704 | Electronics            |
+|         54 | Mixer Grinder     | 750W heavy-duty motor.              |  2899.00 | 2025-04-16 |                   705 |         256 |                 705 | Home & Kitchen         |
+|         55 | Cookware Set      | Non-stick 4-piece set.              |  1999.00 | 2025-04-16 |                   705 |         106 |                 705 | Home & Kitchen         |
+|         56 | Face Wash         | Aloe vera face cleanser.            |   249.00 | 2025-04-16 |                   706 |         357 |                 706 | Beauty & Personal Care |
+|         57 | Body Lotion       | Moisturizing skin lotion.           |   299.00 | 2025-04-16 |                   706 |         126 |                 706 | Beauty & Personal Care |
+|         58 | Instant Noodles   | Spicy masala flavor.                |    45.00 | 2025-04-16 |                   707 |         170 |                 707 | Food & Beverages       |
+|         59 | Organic Juice     | 100% natural mixed fruit juice.     |   120.00 | 2025-04-16 |                   707 |          50 |                 707 | Food & Beverages       |
+|         60 | Novel - Fiction   | Mystery thriller best-seller.       |   399.00 | 2025-04-16 |                   708 |         499 |                 708 | Books                  |
+|         61 | Educational Book  | Class 10 Science guide.             |   350.00 | 2025-04-16 |                   708 |          50 |                 708 | Books                  |
+|         62 | Dog Food          | Chicken-flavored dry food.          |   799.00 | 2025-04-16 |                   709 |         170 |                 709 | Pet Supplies           |
+|         63 | Cat Toy Set       | Interactive toys for cats.          |   399.00 | 2025-04-16 |                   709 |         126 |                 709 | Pet Supplies           |
+|         64 | Cricket Bat       | Willow wood lightweight bat.        |  1599.00 | 2025-04-16 |                   710 |         357 |                 710 | Sports                 |
+|         65 | Football          | FIFA standard size.                 |   999.00 | 2025-04-16 |                   710 |         106 |                 710 | Sports                 |
+|         66 | Puzzle Game       | 3D puzzle with 1000 pieces.         |   599.00 | 2025-04-16 |                   711 |         256 |                 711 | Toys & Games           |
+|         67 | Doll House        | Mini wooden doll house.             |  1999.00 | 2025-04-16 |                   711 |          50 |                 711 | Toys & Games           |
+|         68 | Baby Diapers      | Pack of 56 XL size diapers.         |   799.00 | 2025-04-16 |                   712 |         357 |                 712 | Baby & Childcare       |
+|         69 | Baby Shampoo      | Tear-free baby shampoo.             |   199.00 | 2025-04-16 |                   712 |         126 |                 712 | Baby & Childcare       |
+|         70 | Multivitamin      | Daily health multivitamins.         |   499.00 | 2025-04-16 |                   713 |         226 |                 713 | Health & Wellness      |
+|         71 | Hand Sanitizer    | 70% alcohol sanitizer.              |   120.00 | 2025-04-16 |                   713 |          50 |                 713 | Health & Wellness      |
+|         72 | Car Shampoo       | Foaming car wash solution.          |   349.00 | 2025-04-16 |                   717 |         443 |                 717 | Automotive Products    |
+|         73 | Car Perfume       | Dashboard fragrance diffuser.       |   199.00 | 2025-04-16 |                   717 |          50 |                 717 | Automotive Products    |
+|         74 | Toilet Cleaner    | Strong disinfectant formula.        |   150.00 | 2025-04-16 |                   718 |         170 |                 718 | Household Cleaning     |
+|         75 | Floor Cleaner     | Lavender-scented 1L cleaner.        |   180.00 | 2025-04-16 |                   718 |         182 |                 718 | Household Cleaning     |
+|         76 | Women Jeans       | High-waist stretch jeans.           |  1099.00 | 2025-04-16 |                   701 |         357 |                 701 | Clothing               |
+|         77 | Men Shorts        | Cotton cargo shorts.                |   799.00 | 2025-04-16 |                   701 |          50 |                 701 | Clothing               |
+|         78 | Sports Shoes      | Anti-slip running shoes.            |  1599.00 | 2025-04-16 |                   702 |         256 |                 702 | Shoes                  |
+|         79 | Kids Sandals      | Velcro strap sandals.               |   499.00 | 2025-04-16 |                   702 |          50 |                 702 | Shoes                  |
+|         80 | Earrings          | Diamond stud earrings.              |  4999.00 | 2025-04-16 |                   703 |         413 |                 703 | Jewelry                |
+|         81 | Bracelet          | Gold-plated stylish bracelet.       |  1299.00 | 2025-04-16 |                   703 |         126 |                 703 | Jewelry                |
+|         82 | Smartwatch        | Fitness tracker with heart monitor. |  3299.00 | 2025-04-16 |                   704 |         170 |                 704 | Electronics            |
+|         83 | Earbuds           | Wireless with charging case.        |  1899.00 | 2025-04-16 |                   704 |          50 |                 704 | Electronics            |
+|         84 | Air Fryer         | Digital control air fryer.          |  4499.00 | 2025-04-16 |                   705 |         443 |                 705 | Home & Kitchen         |
+|         85 | Coffee Maker      | 1.5L drip coffee machine.           |  2899.00 | 2025-04-16 |                   705 |         106 |                 705 | Home & Kitchen         |
+|         86 | Face Cream        | Anti-aging cream 50ml.              |   599.00 | 2025-04-16 |                   706 |         170 |                 706 | Beauty & Personal Care |
+|         87 | Hair Serum        | Frizz control hair serum.           |   499.00 | 2025-04-16 |                   706 |         126 |                 706 | Beauty & Personal Care |
+|         88 | Cereal Box        | Multigrain breakfast cereal.        |   275.00 | 2025-04-16 |                   707 |         357 |                 707 | Food & Beverages       |
+|         89 | Cooking Oil       | Sunflower oil 1L.                   |   180.00 | 2025-04-16 |                   707 |          50 |                 707 | Food & Beverages       |
+|         90 | Comic Book        | Adventure comic for kids.           |   120.00 | 2025-04-16 |                   708 |         312 |                 708 | Books                  |
+|         91 | Exam Guide        | Competitive exam preparation.       |   599.00 | 2025-04-16 |                   708 |          50 |                 708 | Books                  |
+|         92 | Dog Collar        | Adjustable dog collar.              |   299.00 | 2025-04-16 |                   709 |         357 |                 709 | Pet Supplies           |
+|         93 | Pet Shampoo       | Mild shampoo for pets.              |   349.00 | 2025-04-16 |                   709 |         126 |                 709 | Pet Supplies           |
++------------+-------------------+-------------------------------------+----------+------------+-----------------------+-------------+---------------------+------------------------+
+48 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> select order_id,product_name,pc.category from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id group LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_cat...' at line 1
+MariaDB [sales_tracker]> select order_id,product_name,pc.category from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id;
++----------+-----------------+------------------------+
+| order_id | product_name    | category               |
++----------+-----------------+------------------------+
+|        1 | Men T-Shirt     | Clothing               |
+|        2 | Running Shoes   | Shoes                  |
+|        3 | Silver Ring     | Jewelry                |
+|        4 | Mixer Grinder   | Home & Kitchen         |
+|        5 | Face Wash       | Beauty & Personal Care |
+|        6 | Cookware Set    | Home & Kitchen         |
+|        7 | Smartphone      | Electronics            |
+|        8 | Women Dress     | Clothing               |
+|        9 | Cat Toy Set     | Pet Supplies           |
+|       10 | Casual Loafers  | Shoes                  |
+|       11 | Gold Necklace   | Jewelry                |
+|       12 | Gold Necklace   | Jewelry                |
+|       13 | Running Shoes   | Shoes                  |
+|       14 | Mixer Grinder   | Home & Kitchen         |
+|       15 | Cookware Set    | Home & Kitchen         |
+|       16 | Men T-Shirt     | Clothing               |
+|       17 | Running Shoes   | Shoes                  |
+|       18 | Dog Food        | Pet Supplies           |
+|       19 | Gold Necklace   | Jewelry                |
+|       20 | Silver Ring     | Jewelry                |
+|       21 | Casual Loafers  | Shoes                  |
+|       22 | Cat Toy Set     | Pet Supplies           |
+|       23 | Women Dress     | Clothing               |
+|       24 | Dog Food        | Pet Supplies           |
+|       25 | Gold Necklace   | Jewelry                |
+|       26 | Mixer Grinder   | Home & Kitchen         |
+|       27 | Men T-Shirt     | Clothing               |
+|       28 | Body Lotion     | Beauty & Personal Care |
+|       29 | Cookware Set    | Home & Kitchen         |
+|       30 | Casual Loafers  | Shoes                  |
+|       31 | Silver Ring     | Jewelry                |
+|       32 | Face Wash       | Beauty & Personal Care |
+|       33 | Body Lotion     | Beauty & Personal Care |
+|       34 | Cat Toy Set     | Pet Supplies           |
+|       35 | Cookware Set    | Home & Kitchen         |
+|       36 | Instant Noodles | Food & Beverages       |
+|       37 | Women Dress     | Clothing               |
+|       38 | Gold Necklace   | Jewelry                |
+|       39 | Silver Ring     | Jewelry                |
+|       40 | Body Lotion     | Beauty & Personal Care |
+|       41 | Mixer Grinder   | Home & Kitchen         |
+|       42 | Face Wash       | Beauty & Personal Care |
+|       43 | Smartphone      | Electronics            |
+|       44 | Silver Ring     | Jewelry                |
+|       45 | Gold Necklace   | Jewelry                |
+|       46 | Casual Loafers  | Shoes                  |
+|       47 | Face Wash       | Beauty & Personal Care |
+|       48 | Running Shoes   | Shoes                  |
++----------+-----------------+------------------------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select order_id,product_name, pc.category from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++----------+-----------------+------------------------+
+| order_id | product_name    | category               |
++----------+-----------------+------------------------+
+|       28 | Body Lotion     | Beauty & Personal Care |
+|       10 | Casual Loafers  | Shoes                  |
+|        9 | Cat Toy Set     | Pet Supplies           |
+|        6 | Cookware Set    | Home & Kitchen         |
+|       18 | Dog Food        | Pet Supplies           |
+|        5 | Face Wash       | Beauty & Personal Care |
+|       11 | Gold Necklace   | Jewelry                |
+|       36 | Instant Noodles | Food & Beverages       |
+|        1 | Men T-Shirt     | Clothing               |
+|        4 | Mixer Grinder   | Home & Kitchen         |
+|        2 | Running Shoes   | Shoes                  |
+|        3 | Silver Ring     | Jewelry                |
+|        7 | Smartphone      | Electronics            |
+|        8 | Women Dress     | Clothing               |
++----------+-----------------+------------------------+
+14 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+
+| count(order_id) | product_name    | category               |
++-----------------+-----------------+------------------------+
+|               3 | Body Lotion     | Beauty & Personal Care |
+|               4 | Casual Loafers  | Shoes                  |
+|               3 | Cat Toy Set     | Pet Supplies           |
+|               4 | Cookware Set    | Home & Kitchen         |
+|               2 | Dog Food        | Pet Supplies           |
+|               4 | Face Wash       | Beauty & Personal Care |
+|               6 | Gold Necklace   | Jewelry                |
+|               1 | Instant Noodles | Food & Beverages       |
+|               3 | Men T-Shirt     | Clothing               |
+|               4 | Mixer Grinder   | Home & Kitchen         |
+|               4 | Running Shoes   | Shoes                  |
+|               5 | Silver Ring     | Jewelry                |
+|               2 | Smartphone      | Electronics            |
+|               3 | Women Dress     | Clothing               |
++-----------------+-----------------+------------------------+
+14 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category, sum(total_price) from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+------------------+
+| count(order_id) | product_name    | category               | sum(total_price) |
++-----------------+-----------------+------------------------+------------------+
+|               3 | Body Lotion     | Beauty & Personal Care |         4244.000 |
+|               4 | Casual Loafers  | Shoes                  |        13794.000 |
+|               3 | Cat Toy Set     | Pet Supplies           |         2520.000 |
+|               4 | Cookware Set    | Home & Kitchen         |        18988.000 |
+|               2 | Dog Food        | Pet Supplies           |        14195.000 |
+|               4 | Face Wash       | Beauty & Personal Care |         7187.000 |
+|               6 | Gold Necklace   | Jewelry                |        23584.000 |
+|               1 | Instant Noodles | Food & Beverages       |         5997.000 |
+|               3 | Men T-Shirt     | Clothing               |         2994.000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |         9182.000 |
+|               4 | Running Shoes   | Shoes                  |        31693.000 |
+|               5 | Silver Ring     | Jewelry                |         2840.000 |
+|               2 | Smartphone      | Electronics            |         1196.000 |
+|               3 | Women Dress     | Clothing               |         9292.000 |
++-----------------+-----------------+------------------------+------------------+
+14 rows in set (0.015 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)), sum(total_price) from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(total_price) |
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         4244.000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |        13794.000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |         2520.000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |        18988.000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |        14195.000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         7187.000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |        23584.000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |         5997.000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |         2994.000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         9182.000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |        31693.000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         2840.000 |
+|               2 | Smartphone      | Electronics            |                              2 |         1196.000 |
+|               3 | Women Dress     | Clothing               |                              3 |         9292.000 |
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+14 rows in set (0.012 sec)
+
+MariaDB [sales_tracker]> select * from order_details;
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+| order_id | r_customer_id | r_product_id | count | total_price | order_date | status    | updated_date |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+|        1 |           101 |           46 |     2 |     998.000 | 2025-04-15 | completed | NULL         |
+|        2 |           102 |           48 |     1 |   25499.000 | 2025-04-10 | pending   | NULL         |
+|        3 |           103 |           51 |     3 |     747.000 | 2025-04-01 | completed | NULL         |
+|        4 |           104 |           54 |     5 |    3995.000 | 2025-04-14 | cancelled | NULL         |
+|        5 |           105 |           56 |     2 |    1598.000 | 2025-04-12 | completed | NULL         |
+|        6 |           106 |           55 |     3 |    2997.000 | 2025-04-03 | completed | NULL         |
+|        7 |           107 |           52 |     1 |     299.000 | 2025-04-08 | pending   | NULL         |
+|        8 |           108 |           47 |     4 |    5396.000 | 2025-04-10 | completed | NULL         |
+|        9 |           109 |           63 |     2 |     720.000 | 2025-04-05 | cancelled | NULL         |
+|       10 |           110 |           49 |     1 |    2299.000 | 2025-04-02 | completed | NULL         |
+|       11 |           111 |           50 |     1 |    1999.000 | 2025-04-07 | completed | NULL         |
+|       12 |           112 |           50 |     3 |    5997.000 | 2025-04-06 | pending   | NULL         |
+|       13 |           113 |           48 |     2 |    2598.000 | 2025-04-09 | cancelled | NULL         |
+|       14 |           114 |           54 |     4 |    1596.000 | 2025-04-11 | pending   | NULL         |
+|       15 |           115 |           55 |     2 |    1998.000 | 2025-04-13 | completed | NULL         |
+|       16 |           116 |           46 |     3 |    1497.000 | 2025-04-04 | completed | NULL         |
+|       17 |           117 |           48 |     1 |     899.000 | 2025-04-02 | completed | NULL         |
+|       18 |           118 |           62 |     2 |    4598.000 | 2025-04-06 | pending   | NULL         |
+|       19 |           119 |           50 |     5 |    9995.000 | 2025-04-07 | cancelled | NULL         |
+|       20 |           120 |           51 |     2 |     598.000 | 2025-04-12 | completed | NULL         |
+|       21 |           121 |           49 |     3 |    6897.000 | 2025-04-08 | completed | NULL         |
+|       22 |           122 |           63 |     4 |    1440.000 | 2025-04-03 | pending   | NULL         |
+|       23 |           123 |           47 |     2 |    2598.000 | 2025-04-10 | completed | NULL         |
+|       24 |           124 |           62 |     3 |    9597.000 | 2025-04-09 | completed | NULL         |
+|       25 |           125 |           50 |     1 |     799.000 | 2025-04-05 | completed | NULL         |
+|       26 |           126 |           54 |     4 |    1596.000 | 2025-04-14 | pending   | NULL         |
+|       27 |           127 |           46 |     1 |     499.000 | 2025-04-07 | completed | NULL         |
+|       28 |           128 |           57 |     5 |    2250.000 | 2025-04-02 | completed | NULL         |
+|       29 |           129 |           55 |     2 |    3998.000 | 2025-04-15 | completed | NULL         |
+|       30 |           130 |           49 |     1 |    2299.000 | 2025-04-04 | pending   | NULL         |
+|       31 |           131 |           51 |     3 |     747.000 | 2025-04-02 | completed | NULL         |
+|       32 |           132 |           56 |     4 |    2396.000 | 2025-04-08 | completed | NULL         |
+|       33 |           133 |           57 |     2 |     398.000 | 2025-04-06 | pending   | NULL         |
+|       34 |           134 |           63 |     1 |     360.000 | 2025-04-11 | cancelled | NULL         |
+|       35 |           135 |           55 |     5 |    9995.000 | 2025-04-09 | completed | NULL         |
+|       36 |           136 |           58 |     3 |    5997.000 | 2025-04-10 | pending   | NULL         |
+|       37 |           137 |           47 |     2 |    1298.000 | 2025-04-05 | completed | NULL         |
+|       38 |           138 |           50 |     2 |    1598.000 | 2025-04-03 | cancelled | NULL         |
+|       39 |           139 |           51 |     1 |     249.000 | 2025-04-14 | completed | NULL         |
+|       40 |           140 |           57 |     4 |    1596.000 | 2025-04-06 | completed | NULL         |
+|       41 |           141 |           54 |     5 |    1995.000 | 2025-04-15 | pending   | NULL         |
+|       42 |           142 |           56 |     2 |    1198.000 | 2025-04-02 | completed | NULL         |
+|       43 |           143 |           52 |     3 |     897.000 | 2025-04-07 | pending   | NULL         |
+|       44 |           144 |           51 |     2 |     499.000 | 2025-04-04 | completed | NULL         |
+|       45 |           145 |           50 |     4 |    3196.000 | 2025-04-13 | completed | NULL         |
+|       46 |           146 |           49 |     1 |    2299.000 | 2025-04-15 | pending   | NULL         |
+|       47 |           147 |           56 |     5 |    1995.000 | 2025-04-11 | cancelled | NULL         |
+|       48 |           148 |           48 |     3 |    2697.000 | 2025-04-09 | completed | NULL         |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select sum(total_price) from order_details;
++------------------+
+| sum(total_price) |
++------------------+
+|       147706.000 |
++------------------+
+1 row in set (0.012 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)), sum(total_price) from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(total_price) |
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         4244.000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |        13794.000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |         2520.000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |        18988.000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |        14195.000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         7187.000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |        23584.000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |         5997.000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |         2994.000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         9182.000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |        31693.000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         2840.000 |
+|               2 | Smartphone      | Electronics            |                              2 |         1196.000 |
+|               3 | Women Dress     | Clothing               |                              3 |         9292.000 |
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+14 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> select sum(select sum(total_price) from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'select sum(total_price) from order_details as od LEFT JOIN product_details as...' at line 1
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)), sum(total_price) from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(total_price) |
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         4244.000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |        13794.000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |         2520.000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |        18988.000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |        14195.000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         7187.000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |        23584.000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |         5997.000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |         2994.000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         9182.000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |        31693.000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         2840.000 |
+|               2 | Smartphone      | Electronics            |                              2 |         1196.000 |
+|               3 | Women Dress     | Clothing               |                              3 |         9292.000 |
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+14 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> select sum(select sum(total_price) from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'select sum(total_price) from order_details as od LEFT JOIN product_details as...' at line 1
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)), sum(total_price) from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(total_price) |
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         4244.000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |        13794.000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |         2520.000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |        18988.000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |        14195.000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         7187.000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |        23584.000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |         5997.000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |         2994.000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         9182.000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |        31693.000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         2840.000 |
+|               2 | Smartphone      | Electronics            |                              2 |         1196.000 |
+|               3 | Women Dress     | Clothing               |                              3 |         9292.000 |
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+14 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(order_id),r_product_id from order_details group by status;
++-----------------+--------------+
+| count(order_id) | r_product_id |
++-----------------+--------------+
+|              28 |           46 |
+|              13 |           48 |
+|               7 |           54 |
++-----------------+--------------+
+3 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(order_id),r_product_id,status from order_details group by status;
++-----------------+--------------+-----------+
+| count(order_id) | r_product_id | status    |
++-----------------+--------------+-----------+
+|              28 |           46 | completed |
+|              13 |           48 | pending   |
+|               7 |           54 | cancelled |
++-----------------+--------------+-----------+
+3 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(order_id),group_concat(r_product_id),status from order_details group by status;
++-----------------+-------------------------------------------------------------------------------------+-----------+
+| count(order_id) | group_concat(r_product_id)                                                          | status    |
++-----------------+-------------------------------------------------------------------------------------+-----------+
+|              28 | 50,51,49,47,62,50,46,57,55,56,55,48,47,51,57,51,51,56,50,51,56,47,46,55,55,46,48,49 | completed |
+|              13 | 54,52,52,48,49,62,58,63,54,50,54,49,57                                              | pending   |
+|               7 | 63,54,50,48,50,56,63                                                                | cancelled |
++-----------------+-------------------------------------------------------------------------------------+-----------+
+3 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(order_id),count(count),group_concat(r_product_id),status from order_details group by status;
++-----------------+--------------+-------------------------------------------------------------------------------------+-----------+
+| count(order_id) | count(count) | group_concat(r_product_id)                                                          | status    |
++-----------------+--------------+-------------------------------------------------------------------------------------+-----------+
+|              28 |           28 | 50,51,49,47,62,50,46,57,55,56,55,48,47,51,57,51,51,56,50,51,56,47,46,55,55,46,48,49 | completed |
+|              13 |           13 | 54,52,52,48,49,62,58,63,54,50,54,49,57                                              | pending   |
+|               7 |            7 | 63,54,50,48,50,56,63                                                                | cancelled |
++-----------------+--------------+-------------------------------------------------------------------------------------+-----------+
+3 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(order_id),sum(count),group_concat(r_product_id),status from order_details group by status;
++-----------------+------------+-------------------------------------------------------------------------------------+-----------+
+| count(order_id) | sum(count) | group_concat(r_product_id)                                                          | status    |
++-----------------+------------+-------------------------------------------------------------------------------------+-----------+
+|              28 |         71 | 50,51,49,47,62,50,46,57,55,56,55,48,47,51,57,51,51,56,50,51,56,47,46,55,55,46,48,49 | completed |
+|              13 |         34 | 54,52,52,48,49,62,58,63,54,50,54,49,57                                              | pending   |
+|               7 |         22 | 63,54,50,48,50,56,63                                                                | cancelled |
++-----------------+------------+-------------------------------------------------------------------------------------+-----------+
+3 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select sum(count) from order_details group by status;
++------------+
+| sum(count) |
++------------+
+|         71 |
+|         34 |
+|         22 |
++------------+
+3 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select sum(count) from order_details;
++------------+
+| sum(count) |
++------------+
+|        127 |
++------------+
+1 row in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(count) from order_details;
++--------------+
+| count(count) |
++--------------+
+|           48 |
++--------------+
+1 row in set (0.001 sec)
+
+MariaDB [sales_tracker]> select distinct(r_customer_id) from order_details;
++---------------+
+| r_customer_id |
++---------------+
+|           101 |
+|           102 |
+|           103 |
+|           104 |
+|           105 |
+|           106 |
+|           107 |
+|           108 |
+|           109 |
+|           110 |
+|           111 |
+|           112 |
+|           113 |
+|           114 |
+|           115 |
+|           116 |
+|           117 |
+|           118 |
+|           119 |
+|           120 |
+|           121 |
+|           122 |
+|           123 |
+|           124 |
+|           125 |
+|           126 |
+|           127 |
+|           128 |
+|           129 |
+|           130 |
+|           131 |
+|           132 |
+|           133 |
+|           134 |
+|           135 |
+|           136 |
+|           137 |
+|           138 |
+|           139 |
+|           140 |
+|           141 |
+|           142 |
+|           143 |
+|           144 |
+|           145 |
+|           146 |
+|           147 |
+|           148 |
++---------------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(distinct(r_customer_id)) from order_details;
++--------------------------------+
+| count(distinct(r_customer_id)) |
++--------------------------------+
+|                             48 |
++--------------------------------+
+1 row in set (0.001 sec)
+
+MariaDB [sales_tracker]> select sum(total_price) from order_details;
++------------------+
+| sum(total_price) |
++------------------+
+|       147706.000 |
++------------------+
+1 row in set (0.001 sec)
+
+MariaDB [sales_tracker]> select sum(total_price) from order_details;
++------------------+
+| sum(total_price) |
++------------------+
+|       147706.000 |
++------------------+
+1 row in set (0.001 sec)
+
+MariaDB [sales_tracker]> select sum(total_price) from order_details where status = 'cancelled';
++------------------+
+| sum(total_price) |
++------------------+
+|        21261.000 |
++------------------+
+1 row in set (0.044 sec)
+
+MariaDB [sales_tracker]> SELECT r_customer_id AS customers FROM order_details;
++-----------+
+| customers |
++-----------+
+|       101 |
+|       102 |
+|       103 |
+|       104 |
+|       105 |
+|       106 |
+|       107 |
+|       108 |
+|       109 |
+|       110 |
+|       111 |
+|       112 |
+|       113 |
+|       114 |
+|       115 |
+|       116 |
+|       117 |
+|       118 |
+|       119 |
+|       120 |
+|       121 |
+|       122 |
+|       123 |
+|       124 |
+|       125 |
+|       126 |
+|       127 |
+|       128 |
+|       129 |
+|       130 |
+|       131 |
+|       132 |
+|       133 |
+|       134 |
+|       135 |
+|       136 |
+|       137 |
+|       138 |
+|       139 |
+|       140 |
+|       141 |
+|       142 |
+|       143 |
+|       144 |
+|       145 |
+|       146 |
+|       147 |
+|       148 |
++-----------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select sum(total_price) from order_details;
++------------------+
+| sum(total_price) |
++------------------+
+|       147706.000 |
++------------------+
+1 row in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)), sum(total_price) from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(total_price) |
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         4244.000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |        13794.000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |         2520.000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |        18988.000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |        14195.000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         7187.000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |        23584.000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |         5997.000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |         2994.000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         9182.000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |        31693.000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         2840.000 |
+|               2 | Smartphone      | Electronics            |                              2 |         1196.000 |
+|               3 | Women Dress     | Clothing               |                              3 |         9292.000 |
++-----------------+-----------------+------------------------+--------------------------------+------------------+
+14 rows in set (0.003 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)),count(count), sum(total_price) from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+--------------------------------+--------------+------------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | count(count) | sum(total_price) |
++-----------------+-----------------+------------------------+--------------------------------+--------------+------------------+
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |            3 |         4244.000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |            4 |        13794.000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |            3 |         2520.000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |            4 |        18988.000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |            2 |        14195.000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |            4 |         7187.000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |            6 |        23584.000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |            1 |         5997.000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |            3 |         2994.000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |            4 |         9182.000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |            4 |        31693.000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |            5 |         2840.000 |
+|               2 | Smartphone      | Electronics            |                              2 |            2 |         1196.000 |
+|               3 | Women Dress     | Clothing               |                              3 |            3 |         9292.000 |
++-----------------+-----------------+------------------------+--------------------------------+--------------+------------------+
+14 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> select * from order_details;
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+| order_id | r_customer_id | r_product_id | count | total_price | order_date | status    | updated_date |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+|        1 |           101 |           46 |     2 |     998.000 | 2025-04-15 | completed | NULL         |
+|        2 |           102 |           48 |     1 |   25499.000 | 2025-04-10 | pending   | NULL         |
+|        3 |           103 |           51 |     3 |     747.000 | 2025-04-01 | completed | NULL         |
+|        4 |           104 |           54 |     5 |    3995.000 | 2025-04-14 | cancelled | NULL         |
+|        5 |           105 |           56 |     2 |    1598.000 | 2025-04-12 | completed | NULL         |
+|        6 |           106 |           55 |     3 |    2997.000 | 2025-04-03 | completed | NULL         |
+|        7 |           107 |           52 |     1 |     299.000 | 2025-04-08 | pending   | NULL         |
+|        8 |           108 |           47 |     4 |    5396.000 | 2025-04-10 | completed | NULL         |
+|        9 |           109 |           63 |     2 |     720.000 | 2025-04-05 | cancelled | NULL         |
+|       10 |           110 |           49 |     1 |    2299.000 | 2025-04-02 | completed | NULL         |
+|       11 |           111 |           50 |     1 |    1999.000 | 2025-04-07 | completed | NULL         |
+|       12 |           112 |           50 |     3 |    5997.000 | 2025-04-06 | pending   | NULL         |
+|       13 |           113 |           48 |     2 |    2598.000 | 2025-04-09 | cancelled | NULL         |
+|       14 |           114 |           54 |     4 |    1596.000 | 2025-04-11 | pending   | NULL         |
+|       15 |           115 |           55 |     2 |    1998.000 | 2025-04-13 | completed | NULL         |
+|       16 |           116 |           46 |     3 |    1497.000 | 2025-04-04 | completed | NULL         |
+|       17 |           117 |           48 |     1 |     899.000 | 2025-04-02 | completed | NULL         |
+|       18 |           118 |           62 |     2 |    4598.000 | 2025-04-06 | pending   | NULL         |
+|       19 |           119 |           50 |     5 |    9995.000 | 2025-04-07 | cancelled | NULL         |
+|       20 |           120 |           51 |     2 |     598.000 | 2025-04-12 | completed | NULL         |
+|       21 |           121 |           49 |     3 |    6897.000 | 2025-04-08 | completed | NULL         |
+|       22 |           122 |           63 |     4 |    1440.000 | 2025-04-03 | pending   | NULL         |
+|       23 |           123 |           47 |     2 |    2598.000 | 2025-04-10 | completed | NULL         |
+|       24 |           124 |           62 |     3 |    9597.000 | 2025-04-09 | completed | NULL         |
+|       25 |           125 |           50 |     1 |     799.000 | 2025-04-05 | completed | NULL         |
+|       26 |           126 |           54 |     4 |    1596.000 | 2025-04-14 | pending   | NULL         |
+|       27 |           127 |           46 |     1 |     499.000 | 2025-04-07 | completed | NULL         |
+|       28 |           128 |           57 |     5 |    2250.000 | 2025-04-02 | completed | NULL         |
+|       29 |           129 |           55 |     2 |    3998.000 | 2025-04-15 | completed | NULL         |
+|       30 |           130 |           49 |     1 |    2299.000 | 2025-04-04 | pending   | NULL         |
+|       31 |           131 |           51 |     3 |     747.000 | 2025-04-02 | completed | NULL         |
+|       32 |           132 |           56 |     4 |    2396.000 | 2025-04-08 | completed | NULL         |
+|       33 |           133 |           57 |     2 |     398.000 | 2025-04-06 | pending   | NULL         |
+|       34 |           134 |           63 |     1 |     360.000 | 2025-04-11 | cancelled | NULL         |
+|       35 |           135 |           55 |     5 |    9995.000 | 2025-04-09 | completed | NULL         |
+|       36 |           136 |           58 |     3 |    5997.000 | 2025-04-10 | pending   | NULL         |
+|       37 |           137 |           47 |     2 |    1298.000 | 2025-04-05 | completed | NULL         |
+|       38 |           138 |           50 |     2 |    1598.000 | 2025-04-03 | cancelled | NULL         |
+|       39 |           139 |           51 |     1 |     249.000 | 2025-04-14 | completed | NULL         |
+|       40 |           140 |           57 |     4 |    1596.000 | 2025-04-06 | completed | NULL         |
+|       41 |           141 |           54 |     5 |    1995.000 | 2025-04-15 | pending   | NULL         |
+|       42 |           142 |           56 |     2 |    1198.000 | 2025-04-02 | completed | NULL         |
+|       43 |           143 |           52 |     3 |     897.000 | 2025-04-07 | pending   | NULL         |
+|       44 |           144 |           51 |     2 |     499.000 | 2025-04-04 | completed | NULL         |
+|       45 |           145 |           50 |     4 |    3196.000 | 2025-04-13 | completed | NULL         |
+|       46 |           146 |           49 |     1 |    2299.000 | 2025-04-15 | pending   | NULL         |
+|       47 |           147 |           56 |     5 |    1995.000 | 2025-04-11 | cancelled | NULL         |
+|       48 |           148 |           48 |     3 |    2697.000 | 2025-04-09 | completed | NULL         |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+48 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)),sum(count), sum(total_price) from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(count) | sum(total_price) |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         11 |         4244.000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |          6 |        13794.000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |          7 |         2520.000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |         12 |        18988.000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |          5 |        14195.000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         13 |         7187.000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |         16 |        23584.000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |          3 |         5997.000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |          6 |         2994.000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         18 |         9182.000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |          7 |        31693.000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         11 |         2840.000 |
+|               2 | Smartphone      | Electronics            |                              2 |          4 |         1196.000 |
+|               3 | Women Dress     | Clothing               |                              3 |          8 |         9292.000 |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+
+14 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)),sum(count), sum(total_price), sum(total_price) from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+------------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(count) | sum(total_price) | sum(total_price) |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+------------------+
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         11 |         4244.000 |         4244.000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |          6 |        13794.000 |        13794.000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |          7 |         2520.000 |         2520.000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |         12 |        18988.000 |        18988.000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |          5 |        14195.000 |        14195.000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         13 |         7187.000 |         7187.000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |         16 |        23584.000 |        23584.000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |          3 |         5997.000 |         5997.000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |          6 |         2994.000 |         2994.000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         18 |         9182.000 |         9182.000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |          7 |        31693.000 |        31693.000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         11 |         2840.000 |         2840.000 |
+|               2 | Smartphone      | Electronics            |                              2 |          4 |         1196.000 |         1196.000 |
+|               3 | Women Dress     | Clothing               |                              3 |          8 |         9292.000 |         9292.000 |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+------------------+
+14 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)),sum(count), sum(total_price), sum(total_price) AS revenue, (sum(total_price)*(23/100)) from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+-----------------------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(count) | sum(total_price) | revenue   | (sum(total_price)*(23/100)) |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+-----------------------------+
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         11 |         4244.000 |  4244.000 |                 976.1200000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |          6 |        13794.000 | 13794.000 |                3172.6200000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |          7 |         2520.000 |  2520.000 |                 579.6000000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |         12 |        18988.000 | 18988.000 |                4367.2400000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |          5 |        14195.000 | 14195.000 |                3264.8500000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         13 |         7187.000 |  7187.000 |                1653.0100000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |         16 |        23584.000 | 23584.000 |                5424.3200000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |          3 |         5997.000 |  5997.000 |                1379.3100000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |          6 |         2994.000 |  2994.000 |                 688.6200000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         18 |         9182.000 |  9182.000 |                2111.8600000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |          7 |        31693.000 | 31693.000 |                7289.3900000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         11 |         2840.000 |  2840.000 |                 653.2000000 |
+|               2 | Smartphone      | Electronics            |                              2 |          4 |         1196.000 |  1196.000 |                 275.0800000 |
+|               3 | Women Dress     | Clothing               |                              3 |          8 |         9292.000 |  9292.000 |                2137.1600000 |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+-----------------------------+
+14 rows in set (0.022 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)),sum(count), sum(total_price), sum(total_price) AS revenue, (sum(total_price)*(23/100)) AS profit from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(count) | sum(total_price) | revenue   | profit       |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         11 |         4244.000 |  4244.000 |  976.1200000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |          6 |        13794.000 | 13794.000 | 3172.6200000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |          7 |         2520.000 |  2520.000 |  579.6000000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |         12 |        18988.000 | 18988.000 | 4367.2400000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |          5 |        14195.000 | 14195.000 | 3264.8500000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         13 |         7187.000 |  7187.000 | 1653.0100000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |         16 |        23584.000 | 23584.000 | 5424.3200000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |          3 |         5997.000 |  5997.000 | 1379.3100000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |          6 |         2994.000 |  2994.000 |  688.6200000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         18 |         9182.000 |  9182.000 | 2111.8600000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |          7 |        31693.000 | 31693.000 | 7289.3900000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         11 |         2840.000 |  2840.000 |  653.2000000 |
+|               2 | Smartphone      | Electronics            |                              2 |          4 |         1196.000 |  1196.000 |  275.0800000 |
+|               3 | Women Dress     | Clothing               |                              3 |          8 |         9292.000 |  9292.000 | 2137.1600000 |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+14 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)),sum(count), sum(total_price), sum(total_price) AS revenue, (sum(total_price)*(23/100)) AS profit from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id;
++-----------------+--------------+----------+--------------------------------+------------+------------------+------------+---------------+
+| count(order_id) | product_name | category | count(distinct(r_customer_id)) | sum(count) | sum(total_price) | revenue    | profit        |
++-----------------+--------------+----------+--------------------------------+------------+------------------+------------+---------------+
+|              48 | Men T-Shirt  | Clothing |                             48 |        127 |       147706.000 | 147706.000 | 33972.3800000 |
++-----------------+--------------+----------+--------------------------------+------------+------------------+------------+---------------+
+1 row in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)),sum(count), sum(total_price), sum(total_price) AS revenue, (sum(total_price)*(23/100)) AS profit from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(count) | sum(total_price) | revenue   | profit       |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         11 |         4244.000 |  4244.000 |  976.1200000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |          6 |        13794.000 | 13794.000 | 3172.6200000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |          7 |         2520.000 |  2520.000 |  579.6000000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |         12 |        18988.000 | 18988.000 | 4367.2400000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |          5 |        14195.000 | 14195.000 | 3264.8500000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         13 |         7187.000 |  7187.000 | 1653.0100000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |         16 |        23584.000 | 23584.000 | 5424.3200000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |          3 |         5997.000 |  5997.000 | 1379.3100000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |          6 |         2994.000 |  2994.000 |  688.6200000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         18 |         9182.000 |  9182.000 | 2111.8600000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |          7 |        31693.000 | 31693.000 | 7289.3900000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         11 |         2840.000 |  2840.000 |  653.2000000 |
+|               2 | Smartphone      | Electronics            |                              2 |          4 |         1196.000 |  1196.000 |  275.0800000 |
+|               3 | Women Dress     | Clothing               |                              3 |          8 |         9292.000 |  9292.000 | 2137.1600000 |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+14 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)),sum(count), sum(total_price), sum(total_price) AS revenue, (sum(total_price)*(23/100)) AS profit from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(count) | sum(total_price) | revenue   | profit       |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         11 |         4244.000 |  4244.000 |  976.1200000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |          6 |        13794.000 | 13794.000 | 3172.6200000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |          7 |         2520.000 |  2520.000 |  579.6000000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |         12 |        18988.000 | 18988.000 | 4367.2400000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |          5 |        14195.000 | 14195.000 | 3264.8500000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         13 |         7187.000 |  7187.000 | 1653.0100000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |         16 |        23584.000 | 23584.000 | 5424.3200000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |          3 |         5997.000 |  5997.000 | 1379.3100000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |          6 |         2994.000 |  2994.000 |  688.6200000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         18 |         9182.000 |  9182.000 | 2111.8600000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |          7 |        31693.000 | 31693.000 | 7289.3900000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         11 |         2840.000 |  2840.000 |  653.2000000 |
+|               2 | Smartphone      | Electronics            |                              2 |          4 |         1196.000 |  1196.000 |  275.0800000 |
+|               3 | Women Dress     | Clothing               |                              3 |          8 |         9292.000 |  9292.000 | 2137.1600000 |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+14 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)),sum(count), sum(total_price), sum(total_price) AS revenue, (sum(total_price)*(23/100)) AS profit from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name;
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(count) | sum(total_price) | revenue   | profit       |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         11 |         4244.000 |  4244.000 |  976.1200000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |          6 |        13794.000 | 13794.000 | 3172.6200000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |          7 |         2520.000 |  2520.000 |  579.6000000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |         12 |        18988.000 | 18988.000 | 4367.2400000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |          5 |        14195.000 | 14195.000 | 3264.8500000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         13 |         7187.000 |  7187.000 | 1653.0100000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |         16 |        23584.000 | 23584.000 | 5424.3200000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |          3 |         5997.000 |  5997.000 | 1379.3100000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |          6 |         2994.000 |  2994.000 |  688.6200000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         18 |         9182.000 |  9182.000 | 2111.8600000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |          7 |        31693.000 | 31693.000 | 7289.3900000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         11 |         2840.000 |  2840.000 |  653.2000000 |
+|               2 | Smartphone      | Electronics            |                              2 |          4 |         1196.000 |  1196.000 |  275.0800000 |
+|               3 | Women Dress     | Clothing               |                              3 |          8 |         9292.000 |  9292.000 | 2137.1600000 |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+14 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)),sum(count), sum(total_price), sum(total_price) AS revenue, (sum(total_price)*(23/100)) AS profit from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name order by sum(count);
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(count) | sum(total_price) | revenue   | profit       |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+|               1 | Instant Noodles | Food & Beverages       |                              1 |          3 |         5997.000 |  5997.000 | 1379.3100000 |
+|               2 | Smartphone      | Electronics            |                              2 |          4 |         1196.000 |  1196.000 |  275.0800000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |          5 |        14195.000 | 14195.000 | 3264.8500000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |          6 |         2994.000 |  2994.000 |  688.6200000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |          6 |        13794.000 | 13794.000 | 3172.6200000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |          7 |         2520.000 |  2520.000 |  579.6000000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |          7 |        31693.000 | 31693.000 | 7289.3900000 |
+|               3 | Women Dress     | Clothing               |                              3 |          8 |         9292.000 |  9292.000 | 2137.1600000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         11 |         2840.000 |  2840.000 |  653.2000000 |
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         11 |         4244.000 |  4244.000 |  976.1200000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |         12 |        18988.000 | 18988.000 | 4367.2400000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         13 |         7187.000 |  7187.000 | 1653.0100000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |         16 |        23584.000 | 23584.000 | 5424.3200000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         18 |         9182.000 |  9182.000 | 2111.8600000 |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+14 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)),sum(count), sum(total_price), sum(total_price) AS revenue, (sum(total_price)*(23/100)) AS profit from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name order by sum(count) desc;
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(count) | sum(total_price) | revenue   | profit       |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         18 |         9182.000 |  9182.000 | 2111.8600000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |         16 |        23584.000 | 23584.000 | 5424.3200000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         13 |         7187.000 |  7187.000 | 1653.0100000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |         12 |        18988.000 | 18988.000 | 4367.2400000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         11 |         2840.000 |  2840.000 |  653.2000000 |
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         11 |         4244.000 |  4244.000 |  976.1200000 |
+|               3 | Women Dress     | Clothing               |                              3 |          8 |         9292.000 |  9292.000 | 2137.1600000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |          7 |         2520.000 |  2520.000 |  579.6000000 |
+|               4 | Running Shoes   | Shoes                  |                              4 |          7 |        31693.000 | 31693.000 | 7289.3900000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |          6 |         2994.000 |  2994.000 |  688.6200000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |          6 |        13794.000 | 13794.000 | 3172.6200000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |          5 |        14195.000 | 14195.000 | 3264.8500000 |
+|               2 | Smartphone      | Electronics            |                              2 |          4 |         1196.000 |  1196.000 |  275.0800000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |          3 |         5997.000 |  5997.000 | 1379.3100000 |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+14 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> select count(order_id),product_name, pc.category,count(distinct(r_customer_id)),sum(count), sum(total_price), sum(total_price) AS revenue, (sum(total_price)*(23/100)) AS profit from order_details as od LEFT JOIN product_details as pd ON od.r_product_id = pd.product_id LEFT JOIN product_category as pc ON pd.r_product_category_id = pc.product_category_id group by product_name order by profit desc;
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+| count(order_id) | product_name    | category               | count(distinct(r_customer_id)) | sum(count) | sum(total_price) | revenue   | profit       |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+|               4 | Running Shoes   | Shoes                  |                              4 |          7 |        31693.000 | 31693.000 | 7289.3900000 |
+|               6 | Gold Necklace   | Jewelry                |                              6 |         16 |        23584.000 | 23584.000 | 5424.3200000 |
+|               4 | Cookware Set    | Home & Kitchen         |                              4 |         12 |        18988.000 | 18988.000 | 4367.2400000 |
+|               2 | Dog Food        | Pet Supplies           |                              2 |          5 |        14195.000 | 14195.000 | 3264.8500000 |
+|               4 | Casual Loafers  | Shoes                  |                              4 |          6 |        13794.000 | 13794.000 | 3172.6200000 |
+|               3 | Women Dress     | Clothing               |                              3 |          8 |         9292.000 |  9292.000 | 2137.1600000 |
+|               4 | Mixer Grinder   | Home & Kitchen         |                              4 |         18 |         9182.000 |  9182.000 | 2111.8600000 |
+|               4 | Face Wash       | Beauty & Personal Care |                              4 |         13 |         7187.000 |  7187.000 | 1653.0100000 |
+|               1 | Instant Noodles | Food & Beverages       |                              1 |          3 |         5997.000 |  5997.000 | 1379.3100000 |
+|               3 | Body Lotion     | Beauty & Personal Care |                              3 |         11 |         4244.000 |  4244.000 |  976.1200000 |
+|               3 | Men T-Shirt     | Clothing               |                              3 |          6 |         2994.000 |  2994.000 |  688.6200000 |
+|               5 | Silver Ring     | Jewelry                |                              5 |         11 |         2840.000 |  2840.000 |  653.2000000 |
+|               3 | Cat Toy Set     | Pet Supplies           |                              3 |          7 |         2520.000 |  2520.000 |  579.6000000 |
+|               2 | Smartphone      | Electronics            |                              2 |          4 |         1196.000 |  1196.000 |  275.0800000 |
++-----------------+-----------------+------------------------+--------------------------------+------------+------------------+-----------+--------------+
+14 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> select sum(total_price) from order_details where status = 'cancelled';
++------------------+
+| sum(total_price) |
++------------------+
+|        21261.000 |
++------------------+
+1 row in set (0.001 sec)
+
+MariaDB [sales_tracker]> select sum(total_price) from order_details where status = 'cancelled' group by r_product_id;
++------------------+
+| sum(total_price) |
++------------------+
+|         2598.000 |
+|        11593.000 |
+|         3995.000 |
+|         1995.000 |
+|         1080.000 |
++------------------+
+5 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select group_concat(sum(total_price)),r_product_id from order_details where status = 'cancelled' group by r_product_id;
+ERROR 1111 (HY000): Invalid use of group function
+MariaDB [sales_tracker]> select group_concat(order_id),sum(total_price),r_product_id from order_details where status = 'cancelled' group by r_product_id;
++------------------------+------------------+--------------+
+| group_concat(order_id) | sum(total_price) | r_product_id |
++------------------------+------------------+--------------+
+| 13                     |         2598.000 |           48 |
+| 19,38                  |        11593.000 |           50 |
+| 4                      |         3995.000 |           54 |
+| 47                     |         1995.000 |           56 |
+| 9,34                   |         1080.000 |           63 |
++------------------------+------------------+--------------+
+5 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select * from order_details where status ='cancelled';
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+| order_id | r_customer_id | r_product_id | count | total_price | order_date | status    | updated_date |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+|        4 |           104 |           54 |     5 |    3995.000 | 2025-04-14 | cancelled | NULL         |
+|        9 |           109 |           63 |     2 |     720.000 | 2025-04-05 | cancelled | NULL         |
+|       13 |           113 |           48 |     2 |    2598.000 | 2025-04-09 | cancelled | NULL         |
+|       19 |           119 |           50 |     5 |    9995.000 | 2025-04-07 | cancelled | NULL         |
+|       34 |           134 |           63 |     1 |     360.000 | 2025-04-11 | cancelled | NULL         |
+|       38 |           138 |           50 |     2 |    1598.000 | 2025-04-03 | cancelled | NULL         |
+|       47 |           147 |           56 |     5 |    1995.000 | 2025-04-11 | cancelled | NULL         |
++----------+---------------+--------------+-------+-------------+------------+-----------+--------------+
+7 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select r_product_id,sum(total_price) from order_details where status = 'cancelled' group by r_product_id;
++--------------+------------------+
+| r_product_id | sum(total_price) |
++--------------+------------------+
+|           48 |         2598.000 |
+|           50 |        11593.000 |
+|           54 |         3995.000 |
+|           56 |         1995.000 |
+|           63 |         1080.000 |
++--------------+------------------+
+5 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]>

@@ -1,0 +1,1480 @@
+
+Setting environment for using XAMPP for Windows.
+Ajay G@DESKTOP-EHCCUNJ c:\xampp
+# mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 8
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> show databases;
++------------------------+
+| Database               |
++------------------------+
+| car_service_management |
+| flights                |
+| information_schema     |
+| mysql                  |
+| performance_schema     |
+| personal_guest_hotel   |
+| php_mysql_connection   |
+| phpmyadmin             |
+| test                   |
++------------------------+
+9 rows in set (0.085 sec)
+
+MariaDB [(none)]> create database sales_tracker;
+Query OK, 1 row affected (0.003 sec)
+
+MariaDB [(none)]> show databases;
++------------------------+
+| Database               |
++------------------------+
+| car_service_management |
+| flights                |
+| information_schema     |
+| mysql                  |
+| performance_schema     |
+| personal_guest_hotel   |
+| php_mysql_connection   |
+| phpmyadmin             |
+| sales_tracker          |
+| test                   |
++------------------------+
+10 rows in set (0.002 sec)
+
+MariaDB [(none)]> use sales_tracker;
+Database changed
+
+
+MariaDB [practice]> use sales_tracker;
+Database changed
+MariaDB [sales_tracker]> show tables;
+Empty set (0.010 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE product_category(
+    -> category_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> category varchar(30) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.257 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE product_details(
+    -> product_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> product_name VARCHAR(30) NOT NULL,
+    -> price DECIMAL(10,2) NOT NULL,
+    -> r-category_id INT NOT NULL,
+    -> FOREIGN KEY(r-category_id) REFERENCES product_category(category_id)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '-category_id INT NOT NULL,
+FOREIGN KEY(r-category_id) REFERENCES product_cate...' at line 5
+MariaDB [sales_tracker]> CREATE TABLE product_details(
+    -> product_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> product_name VARCHAR(30) NOT NULL,
+    -> price DECIMAL(10,2) NOT NULL,
+    -> r_category_id INT NOT NULL,
+    -> FOREIGN KEY(r-category_id) REFERENCES product_category(category_id)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '-category_id) REFERENCES product_category(category_id)
+)' at line 6
+MariaDB [sales_tracker]> CREATE TABLE product_details(
+    -> product_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> product_name VARCHAR(30) NOT NULL,
+    -> price DECIMAL(10,2) NOT NULL,
+    -> r_category_id INT NOT NULL,
+    -> FOREIGN KEY(r_category_id) REFERENCES product_category(category_id)
+    -> );
+Query OK, 0 rows affected (0.516 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| product_category        |
+| product_details         |
++-------------------------+
+2 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE customer_gender(
+    -> gender_id CHAR(1) PRIMARY KEY,
+    -> gender ENUM('male','female','others') NOT NULL UNIQUE
+    -> );
+Query OK, 0 rows affected (0.456 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE customer_category(
+    -> customer_category_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> customer_category varchar(20) UNIQUE NOT NULL
+    -> );
+Query OK, 0 rows affected (1.537 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_gender         |
+| product_category        |
+| product_details         |
++-------------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE customer_details(
+    -> customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> custimer_name,
+    -> age;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '
+age' at line 3
+MariaDB [sales_tracker]> CREATE TABLE customer_details(
+    -> customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> customer_name VARCHAR(25) NOT NULL,
+    -> age INT CHECK(age<100 and age>10) NOT NULL,
+    -> r_customer_gender CHAR(1),
+    -> r_customer_category_id INT,;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'NOT NULL,
+r_customer_gender CHAR(1),
+r_customer_category_id INT,' at line 4
+MariaDB [sales_tracker]> CREATE TABLE customer_details(
+    -> customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> customer_name VARCHAR(25) NOT NULL,
+    -> date_of_birth date NOT NULL,
+    -> r_customer_gender CHAR(1),
+    -> r_customer_category_id INT);
+Query OK, 0 rows affected (0.254 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
++-------------------------+
+5 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE vendor_details(
+    -> vendor_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> vendor_name VARCHAR(30) NOT NULL);
+Query OK, 0 rows affected (0.252 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE vendor_product(
+    -> vendor_product_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> vendor_id INT NOT NULL,
+    -> product_id INT NOT NULL,
+    -> stock_count INT NOT NULL DEFAULT 0,
+    -> discount_percentage INT CHECK(discount_percentage>=0 and discount_percentage<=100)
+    -> FOREIGN KEY(vendor_id) REFERENCES vendor_details(vendor_id),
+    -> FOREIGN KEY(product_id) REFERENCES product_details(vendor_i;d),
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FOREIGN KEY(vendor_id) REFERENCES vendor_details(vendor_id),
+FOREIGN KEY(prod...' at line 7
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'd),' at line 1
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| vendor_details          |
++-------------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> drop table customer_details;
+Query OK, 0 rows affected (0.381 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| vendor_details          |
++-------------------------+
+5 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> desc customer_category;
++----------------------+-------------+------+-----+---------+----------------+
+| Field                | Type        | Null | Key | Default | Extra          |
++----------------------+-------------+------+-----+---------+----------------+
+| customer_category_id | int(11)     | NO   | PRI | NULL    | auto_increment |
+| customer_category    | varchar(20) | NO   | UNI | NULL    |                |
++----------------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.042 sec)
+
+MariaDB [sales_tracker]> desc customer_gender;
++-----------+--------------------------------+------+-----+---------+-------+
+| Field     | Type                           | Null | Key | Default | Extra |
++-----------+--------------------------------+------+-----+---------+-------+
+| gender_id | char(1)                        | NO   | PRI | NULL    |       |
+| gender    | enum('male','female','others') | NO   | UNI | NULL    |       |
++-----------+--------------------------------+------+-----+---------+-------+
+2 rows in set (0.032 sec)
+
+MariaDB [sales_tracker]> desc product_category;
++-------------+-------------+------+-----+---------+----------------+
+| Field       | Type        | Null | Key | Default | Extra          |
++-------------+-------------+------+-----+---------+----------------+
+| category_id | int(11)     | NO   | PRI | NULL    | auto_increment |
+| category    | varchar(30) | NO   |     | NULL    |                |
++-------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.035 sec)
+
+MariaDB [sales_tracker]> desc product_details;
++---------------+---------------+------+-----+---------+----------------+
+| Field         | Type          | Null | Key | Default | Extra          |
++---------------+---------------+------+-----+---------+----------------+
+| product_id    | int(11)       | NO   | PRI | NULL    | auto_increment |
+| product_name  | varchar(30)   | NO   |     | NULL    |                |
+| price         | decimal(10,2) | NO   |     | NULL    |                |
+| r_category_id | int(11)       | NO   | MUL | NULL    |                |
++---------------+---------------+------+-----+---------+----------------+
+4 rows in set (0.031 sec)
+
+MariaDB [sales_tracker]> desc vendor_details;
++-------------+-------------+------+-----+---------+----------------+
+| Field       | Type        | Null | Key | Default | Extra          |
++-------------+-------------+------+-----+---------+----------------+
+| vendor_id   | int(11)     | NO   | PRI | NULL    | auto_increment |
+| vendor_name | varchar(30) | NO   |     | NULL    |                |
++-------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.041 sec)
+
+MariaDB [sales_tracker]> drop vendor_details;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'vendor_details' at line 1
+MariaDB [sales_tracker]> drop table vendor_details;
+Query OK, 0 rows affected (0.176 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE vendor_details(
+    -> vendor_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> company_name VARCHAR(30) NOT NULL);
+Query OK, 0 rows affected (0.274 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| vendor_details          |
++-------------------------+
+5 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE customer_details(
+    -> customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> customer_name VARCHAR(25) NOT NULL,
+    -> date_of_birth date NOT NULL,
+    -> r_customer_gender CHAR(1),
+    -> r_customer_category_id INT,
+    -> FOREIGN KEY(r_customer_gender) REFERENCES customer_gender(gender_id),
+    -> FOREIGN KEY(r_customer_category_id) REFERENCES customer_category(customer_category_id));
+Query OK, 0 rows affected (0.287 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| vendor_details          |
++-------------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> CREATECREATE TABLE vendor_product(
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'CREATECREATE TABLE vendor_product(' at line 1
+MariaDB [sales_tracker]> CREATE TABLE vendor_product(
+    -> vendor_product_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> r_vendor_id INT NOT NULL,
+    -> r_product_id INT NOT NULL,
+    -> stock_count INT NOT NULL DEFAULT 0,
+    -> discount_percentage INT CHECK(discount_percentage>=0 and discount_percentage<=100),
+    -> FOREIGN KEY(r_vendor_id) REFERENCES vendor_details(vendor_id),
+    -> EIGN KEY(r_product_id) REFERENCES product_details(product_id)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'KEY(r_product_id) REFERENCES product_details(product_id)
+)' at line 8
+MariaDB [sales_tracker]> CREATE TABLE vendor_product(
+    -> vendor_product_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> r_vendor_id INT NOT NULL,
+    -> r_product_id INT NOT NULL,
+    -> stock_count INT NOT NULL DEFAULT 0,
+    -> discount_percentage INT CHECK(discount_percentage>=0 and discount_percentage<=100),
+    -> FOREIGN KEY(r_vendor_id) REFERENCES vendor_details(vendor_id),
+    -> FOREIGN KEY(r_product_id) REFERENCES product_details(product_id)
+    -> );
+Query OK, 0 rows affected (0.304 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| vendor_details          |
+| vendor_product          |
++-------------------------+
+7 rows in set (0.001 sec)
+
+
+
+
+
+???????????
+select * from product_details where r_category_id = (select category_id from product_category where category = 'Shoes');
+////////////////
+
+MariaDB [practice]> use sales_tracker;
+Database changed
+MariaDB [sales_tracker]> show tables;
+Empty set (0.010 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE product_category(
+    -> category_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> category varchar(30) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.257 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE product_details(
+    -> product_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> product_name VARCHAR(30) NOT NULL,
+    -> price DECIMAL(10,2) NOT NULL,
+    -> r-category_id INT NOT NULL,
+    -> FOREIGN KEY(r-category_id) REFERENCES product_category(category_id)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '-category_id INT NOT NULL,
+FOREIGN KEY(r-category_id) REFERENCES product_cate...' at line 5
+MariaDB [sales_tracker]> CREATE TABLE product_details(
+    -> product_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> product_name VARCHAR(30) NOT NULL,
+    -> price DECIMAL(10,2) NOT NULL,
+    -> r_category_id INT NOT NULL,
+    -> FOREIGN KEY(r-category_id) REFERENCES product_category(category_id)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '-category_id) REFERENCES product_category(category_id)
+)' at line 6
+MariaDB [sales_tracker]> CREATE TABLE product_details(
+    -> product_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> product_name VARCHAR(30) NOT NULL,
+    -> price DECIMAL(10,2) NOT NULL,
+    -> r_category_id INT NOT NULL,
+    -> FOREIGN KEY(r_category_id) REFERENCES product_category(category_id)
+    -> );
+Query OK, 0 rows affected (0.516 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| product_category        |
+| product_details         |
++-------------------------+
+2 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE customer_gender(
+    -> gender_id CHAR(1) PRIMARY KEY,
+    -> gender ENUM('male','female','others') NOT NULL UNIQUE
+    -> );
+Query OK, 0 rows affected (0.456 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE customer_category(
+    -> customer_category_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> customer_category varchar(20) UNIQUE NOT NULL
+    -> );
+Query OK, 0 rows affected (1.537 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_gender         |
+| product_category        |
+| product_details         |
++-------------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE customer_details(
+    -> customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> custimer_name,
+    -> age;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '
+age' at line 3
+MariaDB [sales_tracker]> CREATE TABLE customer_details(
+    -> customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> customer_name VARCHAR(25) NOT NULL,
+    -> age INT CHECK(age<100 and age>10) NOT NULL,
+    -> r_customer_gender CHAR(1),
+    -> r_customer_category_id INT,;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'NOT NULL,
+r_customer_gender CHAR(1),
+r_customer_category_id INT,' at line 4
+MariaDB [sales_tracker]> CREATE TABLE customer_details(
+    -> customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> customer_name VARCHAR(25) NOT NULL,
+    -> date_of_birth date NOT NULL,
+    -> r_customer_gender CHAR(1),
+    -> r_customer_category_id INT);
+Query OK, 0 rows affected (0.254 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
++-------------------------+
+5 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE vendor_details(
+    -> vendor_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> vendor_name VARCHAR(30) NOT NULL);
+Query OK, 0 rows affected (0.252 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE vendor_product(
+    -> vendor_product_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> vendor_id INT NOT NULL,
+    -> product_id INT NOT NULL,
+    -> stock_count INT NOT NULL DEFAULT 0,
+    -> discount_percentage INT CHECK(discount_percentage>=0 and discount_percentage<=100)
+    -> FOREIGN KEY(vendor_id) REFERENCES vendor_details(vendor_id),
+    -> FOREIGN KEY(product_id) REFERENCES product_details(vendor_i;d),
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FOREIGN KEY(vendor_id) REFERENCES vendor_details(vendor_id),
+FOREIGN KEY(prod...' at line 7
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'd),' at line 1
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| vendor_details          |
++-------------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> drop table customer_details;
+Query OK, 0 rows affected (0.381 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| vendor_details          |
++-------------------------+
+5 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> desc customer_category;
++----------------------+-------------+------+-----+---------+----------------+
+| Field                | Type        | Null | Key | Default | Extra          |
++----------------------+-------------+------+-----+---------+----------------+
+| customer_category_id | int(11)     | NO   | PRI | NULL    | auto_increment |
+| customer_category    | varchar(20) | NO   | UNI | NULL    |                |
++----------------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.042 sec)
+
+MariaDB [sales_tracker]> desc customer_gender;
++-----------+--------------------------------+------+-----+---------+-------+
+| Field     | Type                           | Null | Key | Default | Extra |
++-----------+--------------------------------+------+-----+---------+-------+
+| gender_id | char(1)                        | NO   | PRI | NULL    |       |
+| gender    | enum('male','female','others') | NO   | UNI | NULL    |       |
++-----------+--------------------------------+------+-----+---------+-------+
+2 rows in set (0.032 sec)
+
+MariaDB [sales_tracker]> desc product_category;
++-------------+-------------+------+-----+---------+----------------+
+| Field       | Type        | Null | Key | Default | Extra          |
++-------------+-------------+------+-----+---------+----------------+
+| category_id | int(11)     | NO   | PRI | NULL    | auto_increment |
+| category    | varchar(30) | NO   |     | NULL    |                |
++-------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.035 sec)
+
+MariaDB [sales_tracker]> desc product_details;
++---------------+---------------+------+-----+---------+----------------+
+| Field         | Type          | Null | Key | Default | Extra          |
++---------------+---------------+------+-----+---------+----------------+
+| product_id    | int(11)       | NO   | PRI | NULL    | auto_increment |
+| product_name  | varchar(30)   | NO   |     | NULL    |                |
+| price         | decimal(10,2) | NO   |     | NULL    |                |
+| r_category_id | int(11)       | NO   | MUL | NULL    |                |
++---------------+---------------+------+-----+---------+----------------+
+4 rows in set (0.031 sec)
+
+MariaDB [sales_tracker]> desc vendor_details;
++-------------+-------------+------+-----+---------+----------------+
+| Field       | Type        | Null | Key | Default | Extra          |
++-------------+-------------+------+-----+---------+----------------+
+| vendor_id   | int(11)     | NO   | PRI | NULL    | auto_increment |
+| vendor_name | varchar(30) | NO   |     | NULL    |                |
++-------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.041 sec)
+
+MariaDB [sales_tracker]> drop vendor_details;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'vendor_details' at line 1
+MariaDB [sales_tracker]> drop table vendor_details;
+Query OK, 0 rows affected (0.176 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE vendor_details(
+    -> vendor_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> company_name VARCHAR(30) NOT NULL);
+Query OK, 0 rows affected (0.274 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| vendor_details          |
++-------------------------+
+5 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE customer_details(
+    -> customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> customer_name VARCHAR(25) NOT NULL,
+    -> date_of_birth date NOT NULL,
+    -> r_customer_gender CHAR(1),
+    -> r_customer_category_id INT,
+    -> FOREIGN KEY(r_customer_gender) REFERENCES customer_gender(gender_id),
+    -> FOREIGN KEY(r_customer_category_id) REFERENCES customer_category(customer_category_id));
+Query OK, 0 rows affected (0.287 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| vendor_details          |
++-------------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> CREATECREATE TABLE vendor_product(
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'CREATECREATE TABLE vendor_product(' at line 1
+MariaDB [sales_tracker]> CREATE TABLE vendor_product(
+    -> vendor_product_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> r_vendor_id INT NOT NULL,
+    -> r_product_id INT NOT NULL,
+    -> stock_count INT NOT NULL DEFAULT 0,
+    -> discount_percentage INT CHECK(discount_percentage>=0 and discount_percentage<=100),
+    -> FOREIGN KEY(r_vendor_id) REFERENCES vendor_details(vendor_id),
+    -> EIGN KEY(r_product_id) REFERENCES product_details(product_id)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'KEY(r_product_id) REFERENCES product_details(product_id)
+)' at line 8
+MariaDB [sales_tracker]> CREATE TABLE vendor_product(
+    -> vendor_product_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> r_vendor_id INT NOT NULL,
+    -> r_product_id INT NOT NULL,
+    -> stock_count INT NOT NULL DEFAULT 0,
+    -> discount_percentage INT CHECK(discount_percentage>=0 and discount_percentage<=100),
+    -> FOREIGN KEY(r_vendor_id) REFERENCES vendor_details(vendor_id),
+    -> FOREIGN KEY(r_product_id) REFERENCES product_details(product_id)
+    -> );
+Query OK, 0 rows affected (0.304 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| vendor_details          |
+| vendor_product          |
++-------------------------+
+7 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> CREATE TABLE sales_details(
+    -> sales_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> r_customer_id INT NOT NULL,
+    -> r_vendor_product_id INT NOT NULL,
+    -> count INT DEFAULT 1 NOT NULL,
+    -> total_price DECIMAL(10,3),
+    -> sell_date_time DATETIME NOT NULL,
+    -> FOREIGN KEY(r_customer_id) REFERENCES productByetails(product_id)
+
+Ajay G@DESKTOP-EHCCUNJ c:\xampp
+# customer_details;
+'customer_details' is not recognized as an internal or external command,
+operable program or batch file.
+
+Ajay G@DESKTOP-EHCCUNJ c:\xampp
+# mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 9
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use sales_tracker;
+Database changed
+MariaDB [sales_tracker]> CREATE TABLE sales_details(
+    -> sales_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> r_customer_id INT NOT NULL,
+    -> r_vendor_product_id INT NOT NULL,
+    -> count INT DEFAULT 1 NOT NULL,
+    -> total_price DECIMAL(10,3),
+    -> sell_date_time DATETIME NOT NULL,
+    -> FOREIGN KEY(r_customer_id) REFERENCES customer_details(customer_id),
+    -> FOREIGN KEY(r_vendor_product_id) REFERENCES vendor_product(vendor_product_id)
+    -> );
+Query OK, 0 rows affected (0.349 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| sales_details           |
+| vendor_details          |
+| vendor_product          |
++-------------------------+
+8 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> desc product_category;
++-------------+-------------+------+-----+---------+----------------+
+| Field       | Type        | Null | Key | Default | Extra          |
++-------------+-------------+------+-----+---------+----------------+
+| category_id | int(11)     | NO   | PRI | NULL    | auto_increment |
+| category    | varchar(30) | NO   |     | NULL    |                |
++-------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.042 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (701, 'Clothing');
+Query OK, 1 row affected (0.061 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (702, 'Shoes');
+Query OK, 1 row affected (0.021 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (703, 'Jewelry');
+Query OK, 1 row affected (0.060 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (704, 'Electronics');
+Query OK, 1 row affected (0.026 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (705, 'Home');
+Query OK, 1 row affected (0.028 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (706, 'Kitchen');
+Query OK, 1 row affected (0.025 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (707, 'Beauty');
+Query OK, 1 row affected (0.023 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (708, 'Personal Care');
+Query OK, 1 row affected (0.024 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (709, 'Food');
+Query OK, 1 row affected (0.078 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (710, 'Beverages');
+Query OK, 1 row affected (0.087 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (711, 'Books');
+Query OK, 1 row affected (0.031 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (712, 'Pet Supplies');
+Query OK, 1 row affected (0.022 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (713, 'Sports');
+Query OK, 1 row affected (0.024 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (714, 'Outdoors');
+Query OK, 1 row affected (0.023 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (715, 'Toys');
+Query OK, 1 row affected (0.034 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (716, 'Games');
+Query OK, 1 row affected (0.022 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (717, 'Baby');
+Query OK, 1 row affected (0.154 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (718, 'Childcare');
+Query OK, 1 row affected (0.137 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (719, 'Health');
+Query OK, 1 row affected (0.060 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (720, 'Wellness');
+Query OK, 1 row affected (0.028 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (721, 'Automotive Products');
+Query OK, 1 row affected (0.046 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (722, 'Household Cleaning');
+Query OK, 1 row affected (0.067 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_category (category_id, category) VALUES (723, 'Care');
+Query OK, 1 row affected (0.043 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| sales_details           |
+| vendor_details          |
+| vendor_product          |
++-------------------------+
+8 rows in set (0.002 sec)
+
+MariaDB [sales_tracker]> select * from product_category;
++-------------+---------------------+
+| category_id | category            |
++-------------+---------------------+
+|         701 | Clothing            |
+|         702 | Shoes               |
+|         703 | Jewelry             |
+|         704 | Electronics         |
+|         705 | Home                |
+|         706 | Kitchen             |
+|         707 | Beauty              |
+|         708 | Personal Care       |
+|         709 | Food                |
+|         710 | Beverages           |
+|         711 | Books               |
+|         712 | Pet Supplies        |
+|         713 | Sports              |
+|         714 | Outdoors            |
+|         715 | Toys                |
+|         716 | Games               |
+|         717 | Baby                |
+|         718 | Childcare           |
+|         719 | Health              |
+|         720 | Wellness            |
+|         721 | Automotive Products |
+|         722 | Household Cleaning  |
+|         723 | Care                |
++-------------+---------------------+
+23 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> desc customer_gender;
++-----------+--------------------------------+------+-----+---------+-------+
+| Field     | Type                           | Null | Key | Default | Extra |
++-----------+--------------------------------+------+-----+---------+-------+
+| gender_id | char(1)                        | NO   | PRI | NULL    |       |
+| gender    | enum('male','female','others') | NO   | UNI | NULL    |       |
++-----------+--------------------------------+------+-----+---------+-------+
+2 rows in set (0.050 sec)
+
+MariaDB [sales_tracker]> INSERT INTO customer_gender values('m',"male"),
+    -> ('f',"female"),
+    -> ('o',"others"),
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 3
+MariaDB [sales_tracker]> INSERT INTO customer_gender values('m',"male"),
+    -> ('f',"female"),
+    -> ('o',"others");
+Query OK, 3 rows affected (0.059 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [sales_tracker]> select * from customer_gender;
++-----------+--------+
+| gender_id | gender |
++-----------+--------+
+| m         | male   |
+| f         | female |
+| o         | others |
++-----------+--------+
+3 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| sales_details           |
+| vendor_details          |
+| vendor_product          |
++-------------------------+
+8 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> desc product_category;
++-------------+-------------+------+-----+---------+----------------+
+| Field       | Type        | Null | Key | Default | Extra          |
++-------------+-------------+------+-----+---------+----------------+
+| category_id | int(11)     | NO   | PRI | NULL    | auto_increment |
+| category    | varchar(30) | NO   |     | NULL    |                |
++-------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.043 sec)
+
+MariaDB [sales_tracker]> desc customer_category;
++----------------------+-------------+------+-----+---------+----------------+
+| Field                | Type        | Null | Key | Default | Extra          |
++----------------------+-------------+------+-----+---------+----------------+
+| customer_category_id | int(11)     | NO   | PRI | NULL    | auto_increment |
+| customer_category    | varchar(20) | NO   | UNI | NULL    |                |
++----------------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.036 sec)
+
+MariaDB [sales_tracker]> INSERT INTO customer_category (customer_category_id, customer_category) VALUES (800, 'Child');
+Query OK, 1 row affected (0.047 sec)
+
+MariaDB [sales_tracker]> INSERT INTO customer_category (customer_category_id, customer_category) VALUES (801, 'Teen');
+Query OK, 1 row affected (0.029 sec)
+
+MariaDB [sales_tracker]> INSERT INTO customer_category (customer_category_id, customer_category) VALUES (802, 'Adult');
+Query OK, 1 row affected (0.057 sec)
+
+MariaDB [sales_tracker]> INSERT INTO customer_category (customer_category_id, customer_category) VALUES (803, 'Middle Age Adult');
+Query OK, 1 row affected (0.024 sec)
+
+MariaDB [sales_tracker]> INSERT INTO customer_category (customer_category_id, customer_category) VALUES (804, 'Senior Adult');
+Query OK, 1 row affected (0.025 sec)
+
+MariaDB [sales_tracker]> select * from customer_category;
++----------------------+-------------------+
+| customer_category_id | customer_category |
++----------------------+-------------------+
+|                  802 | Adult             |
+|                  800 | Child             |
+|                  803 | Middle Age Adult  |
+|                  804 | Senior Adult      |
+|                  801 | Teen              |
++----------------------+-------------------+
+5 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> druncate table customer_category;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'druncate table customer_category' at line 1
+MariaDB [sales_tracker]> truncate table customer_category;
+ERROR 1701 (42000): Cannot truncate a table referenced in a foreign key constraint (`sales_tracker`.`customer_details`, CONSTRAINT `customer_details_ibfk_2` FOREIGN KEY (`r_customer_category_id`) REFERENCES `sales_tracker`.`customer_category` (`customer_category_id`))
+MariaDB [sales_tracker]> druncate table customer_category;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'druncate table customer_category' at line 1
+MariaDB [sales_tracker]> druncate table customer_category;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'druncate table customer_category' at line 1
+MariaDB [sales_tracker]> INSERT INTO customer_category (customer_category_id, customer_category) VALUES (800, 'Child');
+ERROR 1062 (23000): Duplicate entry '800' for key 'PRIMARY'
+MariaDB [sales_tracker]> INSERT INTO customer_category (customer_category_id, customer_category) VALUES (801, 'Teen');
+ERROR 1062 (23000): Duplicate entry '801' for key 'PRIMARY'
+MariaDB [sales_tracker]> INSERT INTO customer_category (customer_category_id, customer_category) VALUES (802, 'Adult');
+ERROR 1062 (23000): Duplicate entry '802' for key 'PRIMARY'
+MariaDB [sales_tracker]> INSERT INTO customer_category (customer_category_id, customer_category) VALUES (803, 'Middle Age Adult');
+ERROR 1062 (23000): Duplicate entry '803' for key 'PRIMARY'
+MariaDB [sales_tracker]> INSERT INTO customer_category (customer_category_id, customer_category) VALUES (804, 'Senior Adult');
+ERROR 1062 (23000): Duplicate entry '804' for key 'PRIMARY'
+MariaDB [sales_tracker]> select * from customer_category;
++----------------------+-------------------+
+| customer_category_id | customer_category |
++----------------------+-------------------+
+|                  802 | Adult             |
+|                  800 | Child             |
+|                  803 | Middle Age Adult  |
+|                  804 | Senior Adult      |
+|                  801 | Teen              |
++----------------------+-------------------+
+5 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> desc vendor_details;
++--------------+-------------+------+-----+---------+----------------+
+| Field        | Type        | Null | Key | Default | Extra          |
++--------------+-------------+------+-----+---------+----------------+
+| vendor_id    | int(11)     | NO   | PRI | NULL    | auto_increment |
+| company_name | varchar(30) | NO   |     | NULL    |                |
++--------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.058 sec)
+
+MariaDB [sales_tracker]> INSERT INTO vendor_details (vendor_id, company_name) VALUES (1000, 'ElectroMax Pvt Ltd');           -- Electronics
+Query OK, 1 row affected (0.055 sec)
+
+MariaDB [sales_tracker]> INSERT INTO vendor_details (vendor_id, company_name) VALUES (1001, 'HomeStyle Creations');         -- Home & Kitchen
+Query OK, 1 row affected (0.022 sec)
+
+MariaDB [sales_tracker]> INSERT INTO vendor_details (vendor_id, company_name) VALUES (1002, 'GlamUp Beauty Co');            -- Beauty & Personal Care
+Query OK, 1 row affected (0.054 sec)
+
+MariaDB [sales_tracker]> INSERT INTO vendor_details (vendor_id, company_name) VALUES (1003, 'FreshBite Foods');             -- Food & Beverages
+Query OK, 1 row affected (0.026 sec)
+
+MariaDB [sales_tracker]> INSERT INTO vendor_details (vendor_id, company_name) VALUES (1004, 'BookNest Publishers');         -- Books
+Query OK, 1 row affected (0.025 sec)
+
+MariaDB [sales_tracker]> INSERT INTO vendor_details (vendor_id, company_name) VALUES (1005, 'PawPal Pet Supplies');         -- Pet Supplies
+Query OK, 1 row affected (0.127 sec)
+
+MariaDB [sales_tracker]> INSERT INTO vendor_details (vendor_id, company_name) VALUES (1006, 'ActiveEdge Sportswear');       -- Sports & Outdoors
+Query OK, 1 row affected (0.055 sec)
+
+MariaDB [sales_tracker]> INSERT INTO vendor_details (vendor_id, company_name) VALUES (1007, 'ToyWorld Distributors');       -- Toys & Games
+Query OK, 1 row affected (0.031 sec)
+
+MariaDB [sales_tracker]> INSERT INTO vendor_details (vendor_id, company_name) VALUES (1008, 'BabyBloom Essentials');        -- Baby & Childcare
+Query OK, 1 row affected (0.031 sec)
+
+MariaDB [sales_tracker]> INSERT INTO vendor_details (vendor_id, company_name) VALUES (1009, 'HealWell Wellness Products');  -- Health & Wellness
+Query OK, 1 row affected (0.024 sec)
+
+MariaDB [sales_tracker]> INSERT INTO vendor_details (vendor_id, company_name) VALUES (1010, 'DriveLine Auto Traders');      -- Automotive Products
+Query OK, 1 row affected (0.031 sec)
+
+MariaDB [sales_tracker]> INSERT INTO vendor_details (vendor_id, company_name) VALUES (1011, 'CleanNest Solutions');         -- Household Cleaning & Care
+Query OK, 1 row affected (0.022 sec)
+
+MariaDB [sales_tracker]> select * from  vendor_details;
++-----------+----------------------------+
+| vendor_id | company_name               |
++-----------+----------------------------+
+|      1000 | ElectroMax Pvt Ltd         |
+|      1001 | HomeStyle Creations        |
+|      1002 | GlamUp Beauty Co           |
+|      1003 | FreshBite Foods            |
+|      1004 | BookNest Publishers        |
+|      1005 | PawPal Pet Supplies        |
+|      1006 | ActiveEdge Sportswear      |
+|      1007 | ToyWorld Distributors      |
+|      1008 | BabyBloom Essentials       |
+|      1009 | HealWell Wellness Products |
+|      1010 | DriveLine Auto Traders     |
+|      1011 | CleanNest Solutions        |
++-----------+----------------------------+
+12 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select * from product_category;
++-------------+---------------------+
+| category_id | category            |
++-------------+---------------------+
+|         701 | Clothing            |
+|         702 | Shoes               |
+|         703 | Jewelry             |
+|         704 | Electronics         |
+|         705 | Home                |
+|         706 | Kitchen             |
+|         707 | Beauty              |
+|         708 | Personal Care       |
+|         709 | Food                |
+|         710 | Beverages           |
+|         711 | Books               |
+|         712 | Pet Supplies        |
+|         713 | Sports              |
+|         714 | Outdoors            |
+|         715 | Toys                |
+|         716 | Games               |
+|         717 | Baby                |
+|         718 | Childcare           |
+|         719 | Health              |
+|         720 | Wellness            |
+|         721 | Automotive Products |
+|         722 | Household Cleaning  |
+|         723 | Care                |
++-------------+---------------------+
+23 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> desc product_details;
++---------------+---------------+------+-----+---------+----------------+
+| Field         | Type          | Null | Key | Default | Extra          |
++---------------+---------------+------+-----+---------+----------------+
+| product_id    | int(11)       | NO   | PRI | NULL    | auto_increment |
+| product_name  | varchar(30)   | NO   |     | NULL    |                |
+| price         | decimal(10,2) | NO   |     | NULL    |                |
+| r_category_id | int(11)       | NO   | MUL | NULL    |                |
++---------------+---------------+------+-----+---------+----------------+
+4 rows in set (0.060 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Men\'s T-Shirt', 499.00, 701);
+Query OK, 1 row affected (0.062 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Running Shoes', 1299.00, 702);
+Query OK, 1 row affected (0.030 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Gold-Plated Necklace', 899.00, 703);
+Query OK, 1 row affected (0.062 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Bluetooth Headphones', 1499.00, 704);
+Query OK, 1 row affected (0.029 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Wooden Sofa Set', 9999.00, 705);
+Query OK, 1 row affected (0.026 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Non-Stick Pan', 799.00, 706);
+Query OK, 1 row affected (0.037 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Face Cream', 350.00, 707);
+Query OK, 1 row affected (0.023 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Shampoo', 220.00, 708);
+Query OK, 1 row affected (0.024 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Instant Noodles Pack', 120.00, 709);
+Query OK, 1 row affected (0.023 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Orange Juice 1L', 85.00, 710);
+Query OK, 1 row affected (0.024 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Motivational Book', 399.00, 711);
+Query OK, 1 row affected (0.023 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Dog Food 5kg', 650.00, 712);
+Query OK, 1 row affected (0.031 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Cricket Bat', 1200.00, 713);
+Query OK, 1 row affected (0.023 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Camping Tent', 3499.00, 714);
+Query OK, 1 row affected (0.022 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Remote Car Toy', 899.00, 715);
+Query OK, 1 row affected (0.042 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Board Game Set', 999.00, 716);
+Query OK, 1 row affected (0.113 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Baby Lotion', 275.00, 717);
+Query OK, 1 row affected (0.070 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Diaper Pack', 450.00, 718);
+Query OK, 1 row affected (0.096 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Vitamin Tablets', 300.00, 719);
+Query OK, 1 row affected (0.052 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Essential Oil', 199.00, 720);
+Query OK, 1 row affected (0.026 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Car Vacuum Cleaner', 1499.00, 721);
+Query OK, 1 row affected (0.027 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Floor Cleaner 2L', 180.00, 722);
+Query OK, 1 row affected (0.021 sec)
+
+MariaDB [sales_tracker]> INSERT INTO product_details (product_name, price, r_category_id) VALUES ('Washing Detergent', 250.00, 723);
+Query OK, 1 row affected (0.020 sec)
+
+MariaDB [sales_tracker]> select * from product_details;
++------------+----------------------+---------+---------------+
+| product_id | product_name         | price   | r_category_id |
++------------+----------------------+---------+---------------+
+|          1 | Men's T-Shirt        |  499.00 |           701 |
+|          2 | Running Shoes        | 1299.00 |           702 |
+|          3 | Gold-Plated Necklace |  899.00 |           703 |
+|          4 | Bluetooth Headphones | 1499.00 |           704 |
+|          5 | Wooden Sofa Set      | 9999.00 |           705 |
+|          6 | Non-Stick Pan        |  799.00 |           706 |
+|          7 | Face Cream           |  350.00 |           707 |
+|          8 | Shampoo              |  220.00 |           708 |
+|          9 | Instant Noodles Pack |  120.00 |           709 |
+|         10 | Orange Juice 1L      |   85.00 |           710 |
+|         11 | Motivational Book    |  399.00 |           711 |
+|         12 | Dog Food 5kg         |  650.00 |           712 |
+|         13 | Cricket Bat          | 1200.00 |           713 |
+|         14 | Camping Tent         | 3499.00 |           714 |
+|         15 | Remote Car Toy       |  899.00 |           715 |
+|         16 | Board Game Set       |  999.00 |           716 |
+|         17 | Baby Lotion          |  275.00 |           717 |
+|         18 | Diaper Pack          |  450.00 |           718 |
+|         19 | Vitamin Tablets      |  300.00 |           719 |
+|         20 | Essential Oil        |  199.00 |           720 |
+|         21 | Car Vacuum Cleaner   | 1499.00 |           721 |
+|         22 | Floor Cleaner 2L     |  180.00 |           722 |
+|         23 | Washing Detergent    |  250.00 |           723 |
++------------+----------------------+---------+---------------+
+23 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select * from product_details where r_category_id = (select category_id from product_category where category = 'Shoes');
++------------+---------------+---------+---------------+
+| product_id | product_name  | price   | r_category_id |
++------------+---------------+---------+---------------+
+|          2 | Running Shoes | 1299.00 |           702 |
++------------+---------------+---------+---------------+
+1 row in set (0.001 sec)
+
+MariaDB [sales_tracker]>
+
+
+MariaDB [sales_tracker]> select * from vendor_details;
++-----------+----------------------------+
+| vendor_id | company_name               |
++-----------+----------------------------+
+|      1000 | ElectroMax Pvt Ltd         |
+|      1001 | HomeStyle Creations        |
+|      1002 | GlamUp Beauty Co           |
+|      1003 | FreshBite Foods            |
+|      1004 | BookNest Publishers        |
+|      1005 | PawPal Pet Supplies        |
+|      1006 | ActiveEdge Sportswear      |
+|      1007 | ToyWorld Distributors      |
+|      1008 | BabyBloom Essentials       |
+|      1009 | HealWell Wellness Products |
+|      1010 | DriveLine Auto Traders     |
+|      1011 | CleanNest Solutions        |
++-----------+----------------------------+
+12 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> desc vendor_products;
+ERROR 1146 (42S02): Table 'sales_tracker.vendor_products' doesn't exist
+MariaDB [sales_tracker]> desc vendor_product;
++---------------------+---------+------+-----+---------+----------------+
+| Field               | Type    | Null | Key | Default | Extra          |
++---------------------+---------+------+-----+---------+----------------+
+| vendor_product_id   | int(11) | NO   | PRI | NULL    | auto_increment |
+| r_vendor_id         | int(11) | NO   | MUL | NULL    |                |
+| r_product_id        | int(11) | NO   | MUL | NULL    |                |
+| stock_count         | int(11) | NO   |     | 0       |                |
+| discount_percentage | int(11) | YES  |     | NULL    |                |
++---------------------+---------+------+-----+---------+----------------+
+5 rows in set (0.038 sec)
+
+MariaDB [sales_tracker]>
+
+
+
+
+
+
+Setting environment for using XAMPP for Windows.
+Ajay G@DESKTOP-EHCCUNJ c:\xampp
+# mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 8
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use sales_tracker;
+Database changed
+MariaDB [sales_tracker]> show datables;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'datables' at line 1
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| sales_details           |
+| vendor_details          |
+| vendor_product          |
++-------------------------+
+8 rows in set (0.112 sec)
+
+MariaDB [sales_tracker]> select * from product_category;
++-------------+---------------------+
+| category_id | category            |
++-------------+---------------------+
+|         701 | Clothing            |
+|         702 | Shoes               |
+|         703 | Jewelry             |
+|         704 | Electronics         |
+|         705 | Home                |
+|         706 | Kitchen             |
+|         707 | Beauty              |
+|         708 | Personal Care       |
+|         709 | Food                |
+|         710 | Beverages           |
+|         711 | Books               |
+|         712 | Pet Supplies        |
+|         713 | Sports              |
+|         714 | Outdoors            |
+|         715 | Toys                |
+|         716 | Games               |
+|         717 | Baby                |
+|         718 | Childcare           |
+|         719 | Health              |
+|         720 | Wellness            |
+|         721 | Automotive Products |
+|         722 | Household Cleaning  |
+|         723 | Care                |
++-------------+---------------------+
+23 rows in set (0.215 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| sales_details           |
+| vendor_details          |
+| vendor_product          |
++-------------------------+
+8 rows in set (0.034 sec)
+
+MariaDB [sales_tracker]> drop table customer_category;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails
+MariaDB [sales_tracker]> show create table customer_detailsl
+    -> ;
+ERROR 1146 (42S02): Table 'sales_tracker.customer_detailsl' doesn't exist
+MariaDB [sales_tracker]> show create table customer_details;
++------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table            | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
++------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| customer_details | CREATE TABLE `customer_details` (
+  `customer_id` int(11) NOT NULL AUTO_INCREMENT,
+  `customer_name` varchar(25) NOT NULL,
+  `date_of_birth` date NOT NULL,
+  `r_customer_gender` char(1) DEFAULT NULL,
+  `r_customer_category_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`customer_id`),
+  KEY `r_customer_gender` (`r_customer_gender`),
+  KEY `r_customer_category_id` (`r_customer_category_id`),
+  CONSTRAINT `customer_details_ibfk_1` FOREIGN KEY (`r_customer_gender`) REFERENCES `customer_gender` (`gender_id`),
+  CONSTRAINT `customer_details_ibfk_2` FOREIGN KEY (`r_customer_category_id`) REFERENCES `customer_category` (`customer_category_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci |
++------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.037 sec)
+
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_category       |
+| customer_details        |
+| customer_gender         |
+| product_category        |
+| product_details         |
+| sales_details           |
+| vendor_details          |
+| vendor_product          |
++-------------------------+
+8 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> desc customer_details;
++------------------------+-------------+------+-----+---------+----------------+
+| Field                  | Type        | Null | Key | Default | Extra          |
++------------------------+-------------+------+-----+---------+----------------+
+| customer_id            | int(11)     | NO   | PRI | NULL    | auto_increment |
+| customer_name          | varchar(25) | NO   |     | NULL    |                |
+| date_of_birth          | date        | NO   |     | NULL    |                |
+| r_customer_gender      | char(1)     | YES  | MUL | NULL    |                |
+| r_customer_category_id | int(11)     | YES  | MUL | NULL    |                |
++------------------------+-------------+------+-----+---------+----------------+
+5 rows in set (0.194 sec)
+
+MariaDB [sales_tracker]> desc product_category;
++-------------+-------------+------+-----+---------+----------------+
+| Field       | Type        | Null | Key | Default | Extra          |
++-------------+-------------+------+-----+---------+----------------+
+| category_id | int(11)     | NO   | PRI | NULL    | auto_increment |
+| category    | varchar(30) | NO   |     | NULL    |                |
++-------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.024 sec)
+
+MariaDB [sales_tracker]> desc sales_details;
++---------------------+---------------+------+-----+---------+----------------+
+| Field               | Type          | Null | Key | Default | Extra          |
++---------------------+---------------+------+-----+---------+----------------+
+| sales_id            | int(11)       | NO   | PRI | NULL    | auto_increment |
+| r_customer_id       | int(11)       | NO   | MUL | NULL    |                |
+| r_vendor_product_id | int(11)       | NO   | MUL | NULL    |                |
+| count               | int(11)       | NO   |     | 1       |                |
+| total_price         | decimal(10,3) | YES  |     | NULL    |                |
+| sell_date_time      | datetime      | NO   |     | NULL    |                |
++---------------------+---------------+------+-----+---------+----------------+
+6 rows in set (0.067 sec)
+
+MariaDB [sales_tracker]> desc product_details;
++---------------+---------------+------+-----+---------+----------------+
+| Field         | Type          | Null | Key | Default | Extra          |
++---------------+---------------+------+-----+---------+----------------+
+| product_id    | int(11)       | NO   | PRI | NULL    | auto_increment |
+| product_name  | varchar(30)   | NO   |     | NULL    |                |
+| price         | decimal(10,2) | NO   |     | NULL    |                |
+| r_category_id | int(11)       | NO   | MUL | NULL    |                |
++---------------+---------------+------+-----+---------+----------------+
+4 rows in set (0.047 sec)
+
+MariaDB [sales_tracker]> select * from customer_details;
+Empty set (0.001 sec)
+
+MariaDB [sales_tracker]> select * from  product_category;
++-------------+---------------------+
+| category_id | category            |
++-------------+---------------------+
+|         701 | Clothing            |
+|         702 | Shoes               |
+|         703 | Jewelry             |
+|         704 | Electronics         |
+|         705 | Home                |
+|         706 | Kitchen             |
+|         707 | Beauty              |
+|         708 | Personal Care       |
+|         709 | Food                |
+|         710 | Beverages           |
+|         711 | Books               |
+|         712 | Pet Supplies        |
+|         713 | Sports              |
+|         714 | Outdoors            |
+|         715 | Toys                |
+|         716 | Games               |
+|         717 | Baby                |
+|         718 | Childcare           |
+|         719 | Health              |
+|         720 | Wellness            |
+|         721 | Automotive Products |
+|         722 | Household Cleaning  |
+|         723 | Care                |
++-------------+---------------------+
+23 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> select * from  sales_details;
+Empty set (0.012 sec)
+
+MariaDB [sales_tracker]> select * from  product_details;
++------------+----------------------+---------+---------------+
+| product_id | product_name         | price   | r_category_id |
++------------+----------------------+---------+---------------+
+|          1 | Men's T-Shirt        |  499.00 |           701 |
+|          2 | Running Shoes        | 1299.00 |           702 |
+|          3 | Gold-Plated Necklace |  899.00 |           703 |
+|          4 | Bluetooth Headphones | 1499.00 |           704 |
+|          5 | Wooden Sofa Set      | 9999.00 |           705 |
+|          6 | Non-Stick Pan        |  799.00 |           706 |
+|          7 | Face Cream           |  350.00 |           707 |
+|          8 | Shampoo              |  220.00 |           708 |
+|          9 | Instant Noodles Pack |  120.00 |           709 |
+|         10 | Orange Juice 1L      |   85.00 |           710 |
+|         11 | Motivational Book    |  399.00 |           711 |
+|         12 | Dog Food 5kg         |  650.00 |           712 |
+|         13 | Cricket Bat          | 1200.00 |           713 |
+|         14 | Camping Tent         | 3499.00 |           714 |
+|         15 | Remote Car Toy       |  899.00 |           715 |
+|         16 | Board Game Set       |  999.00 |           716 |
+|         17 | Baby Lotion          |  275.00 |           717 |
+|         18 | Diaper Pack          |  450.00 |           718 |
+|         19 | Vitamin Tablets      |  300.00 |           719 |
+|         20 | Essential Oil        |  199.00 |           720 |
+|         21 | Car Vacuum Cleaner   | 1499.00 |           721 |
+|         22 | Floor Cleaner 2L     |  180.00 |           722 |
+|         23 | Washing Detergent    |  250.00 |           723 |
++------------+----------------------+---------+---------------+
+23 rows in set (0.017 sec)
+
+MariaDB [sales_tracker]> drop table customer_details;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails
+MariaDB [sales_tracker]> drop table customer_category;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails
+MariaDB [sales_tracker]>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////
+///////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

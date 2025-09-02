@@ -1,0 +1,4 @@
+<?php
+echo "file with  .txt extension";
+
+?>

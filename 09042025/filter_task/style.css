@@ -1,0 +1,64 @@
+body{
+    font-family :'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    /* color: ; */
+}
+
+label{
+    font-size: 30px;
+}
+
+div{
+    display: inline-block;
+    width: 30%;
+    padding-left: 20px;
+    color: darkmagenta;
+
+}
+
+
+table{
+    color: gray;
+    padding-top: 50px;
+    text-align: center;    
+}
+
+table td{
+    padding: 2px 0px 2px 10% ;
+}
+input{
+    font-size: 20px;
+    margin-left: 20px;
+    width: 50%;
+    padding: 5px 10px;
+    
+}
+button{
+    margin: 0px;
+    width: 50%;
+    font-size: 18px;
+    padding: 5px 0px;
+    color: darkolivegreen;
+    border: 1px solid darkolivegreen;
+    border-radius: 5px;
+    background-color: lightgrey;
+    transition: 1s;
+
+}
+
+button:hover{
+    box-shadow: 2px 4px 4px black;
+    /* border-radius: 7px; */
+    color: darkslategray;
+    transition: 1s;
+
+}
+
+div:last-child{
+    text-align: center;
+}
+
+
+
+#next{
+    width: 10%;
+}

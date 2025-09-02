@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Task</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <form action="http://localhost/php/Infi/09042025/action.php" method="POST" target="_self" enctype="application/x-www-form-urlencoded" >
+        <h1>Forms</h1>  
+        <label for="title"  class="label">Title</label>
+        <select name="title" id="title">
+            <option value="Mr">Mr</option>
+            <option value="Ms">Ms</option>
+            <option value="Mrs">Mrs</option>
+        </select>
+        <br>
+        <label for="fname" class="label">First name</label>
+        <input type="text" name = "fname" id="fname" required>
+        <br>
+        <label for="lname" class="label">Last name</label>
+        <input type="text" name="lname" id="lname">
+        <br>
+        <label for="email" class="label">Email</label>
+        <input type="email" name = "email" id="email">
+        <br>
+
+        <label for="phone" class="label">Phone number</label>
+        <input type="number" name = "phone_number" id="phone">
+        <br>
+        <label for="radio" class="label">Gender</label>
+        <label for="male" class= "gender">
+            <input type="radio" name="gender" id="male" value="male">Male
+        </label>
+        <label for="female" class="gender">
+            <input type="radio" name = "gender" id="female" value="female">Female
+        </label>
+        <br>
+        <label for="address" class="label">address</label>
+        <input type="text" name = "address" value="" id="address" >
+        <br>
+        <label for="" id="textarea">
+        <textarea name="command"  placeholder="Give feedback here!" rows="3" cols="40"></textarea>
+        </label>
+        <br>
+        <label for="terms">
+        <input type="checkbox" name="terms" id="terms">Accept terms & condition 
+        </label>
+        <br>
+        <DIV>
+        <button type="submit">Submit</button>
+        </DIV>
+    </form>
+</body>
+</html>

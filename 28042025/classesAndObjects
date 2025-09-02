@@ -1,0 +1,32 @@
+<?php
+
+
+class car{
+    //property
+    private $model;
+    public $name;
+    public $price;
+
+    function setModel($model){
+        $this -> model = $model;
+    }
+    function setName($name){
+        $this -> name =$name;
+    }
+    function setPrice($price){
+        $this ->price = $price;
+    }
+
+
+}
+
+
+$car1 = new car();
+
+$car1 -> setModel("aba");
+
+$car1 ->setName("Benz");
+echo $car1->name;
+
+
+?>

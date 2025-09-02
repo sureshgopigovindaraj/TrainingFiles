@@ -1,0 +1,338 @@
+:root{
+    --basecolor: #fff;
+    --fontcolor: #333333;
+    --fontcolor2: 	#2E2E2E;
+    --backgroundcolor: #F7E6CA;
+    --color2: #E8D59E;
+    --color3: #D9BBB0;
+    --color4: #AD9C8E;
+    --colors1: #9FB3DF;
+    --colors2: #9EC6F3;
+    --colors3: #BDDDE4;
+    --colors4: #FFF1D5;
+    --buttonwidth: 100px;
+
+
+}
+
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+
+
+body{
+    width: 1300px;
+    font-family:Arial, Helvetica, sans-serif;
+    color: var(--fontcolor);
+    font-size: 16px;
+    color: var(--fontcolor);
+    margin: 0px auto;
+    background: var(--colors4);    
+
+}
+.header{
+    width:100%;
+    /* height: 100px; */
+    padding: 20px 0px;
+    /* border:2px solid darkolivegreen; */
+    text-align: center;
+    background: var(--colors2);
+    border-radius: 7px;
+}
+
+/* Header completed */
+
+.poster{
+    width: 100%;
+    padding: 30px 0px 0px; 
+    /* border:2px dashed orange; */
+    text-align: center;
+}
+
+
+
+.poster h1{
+    font-size: 25px;
+    border-bottom: 4px dashed var(--colors2);
+    display:inline-block;
+}
+
+
+
+/* add form buttons */
+.new button,.new a,.poster >a,div[class~="row"]>div:last-child button,.update-data button,.update-data a,.row>form >button{
+    width: var(--buttonwidth);
+    font-size: 15px;
+    border: 1px solid var(--color4);
+    display:inline-block;
+    margin: 20px 0px 0px;
+    padding: 5px 0px;
+    text-decoration: none;
+    background-color: var(--colors3);
+    border-radius: 7px;
+    text-align: center;
+    text-transform: capitalize;
+}
+.new button,.new a,div[class~='update-data'] button,div[class~='update-data'] a{
+    margin: 0px 10px;
+}
+
+/* add button completed */
+
+.new, div[class~='update-data']{
+    width: 90%;
+    margin: 30px auto 0px;
+    border: 2px solid darkorange;
+    padding: 0px 40px;
+    text-align:justify;    
+    background-color: var(--colors3);
+    border-radius: 20px;
+
+}
+
+.view>a {
+    display: inline-block;
+
+}
+
+
+/* Edit the new and update container */
+
+
+
+.new form, div[class~='update-data'] form{
+    padding: 26px 0px;
+    text-align: center;
+
+}
+.new form div, div[class~='update-data'] form div{
+    width: 33%;
+    display:inline-flex;
+    padding: 0px 18px 15px ;
+}
+
+
+.new form div label,div[class~='update-data'] form div label{
+
+    width: 95px;
+    text-align: justify;
+
+}
+
+
+
+/* Edit the selector */
+.new label input{
+    width: 100%;
+    /* flex: auto; */
+}
+
+
+/* search part */
+.row>form{
+    width: 100%;
+    margin: 0px auto;
+    text-align: center;
+    padding: 20px 25px;
+
+}
+
+
+form>fieldset{
+    display: inline-block;   
+    flex: auto;
+    width: 30%;
+    margin: 0px 5px;
+    padding: 5px 10px;
+    text-align: left;
+    font-size: 20px;
+    border: 2px solid var(--fontcolor2);
+    background-color: #FFF1D5;
+    border-radius: 9px;
+} 
+
+
+form>fieldset input{
+    display: inline-block;
+    width: 100%;
+    height: 30px;  
+    padding: 5px 10px;
+    border: 0px;
+    background-color: #FFF1D5;
+    font-size: 18px;
+}
+
+:focus-visible {
+    outline: -webkit-focus-ring-color auto 0px;
+}
+
+legend{
+    /* background-color: #FFF1D5; */
+    margin: 5px 9px 0px;
+}
+
+.row>form button{
+    display: inline-block;
+}
+
+.body-content .row:first-child{
+    background-color: var(--color4);
+}
+
+
+
+
+/* .new label select,.new label option{
+    width: 100px;
+} */
+
+
+
+
+/* .new input, div[class~='update-data'] input{
+    width: ;
+} */
+
+
+
+
+
+
+input{
+    flex:auto;
+}
+/* BODY CONTENT STARTS */
+.body-content{
+    width:100%;
+    padding: 20px 0px;
+    display: flex;
+    flex-direction: column;
+
+}
+/* create a row for individual details */
+div[class~="row"], div[class~="update-data"]{
+    width: 90%;
+    margin: 10px auto;
+    /* border:2px solid greenyellow ; */
+    flex: auto;
+    display: flex;
+    background-color: var(--colors3);
+    border-radius: 20px;
+
+}
+
+
+
+.flight-data{
+    width: 70%;
+    display: flex;
+    padding: 20px 20px;
+    /* border: 2px solid black; */
+    flex: auto;
+}
+.row>div:last-child{
+    padding: 20px 20px;
+}
+
+.cell{
+    display: inline-block;
+}
+
+.cell{
+    padding: 5px 20px 0px ;
+}
+
+
+.flight-data div:first-child>div:first-child{
+    font-size: 16px;
+    font-weight: 600;
+    padding-bottom: 5px;
+}
+
+.cell:nth-child(2){
+    text-align: end;
+}
+
+.cell:nth-child(2) div:nth-child(2),.cell:nth-child(2) div:first-child{
+    padding: 0px 0px 5px 10px;
+    display: inline-block;
+    /* text-align: end; */
+}
+.cell:nth-child(2) div:first-child{
+    font-weight: 600;
+}
+
+
+
+.cell:nth-child(4){
+    text-align: start;
+    
+}
+
+
+.cell:nth-child(4) div:nth-child(2),.cell:nth-child(4) div:first-child{
+    padding: 0px 10px 5px 0px;
+    display: inline-block;
+
+}
+
+.cell:nth-child(4) div:nth-child(2){
+    font-weight: 600;
+}
+
+.cell:nth-child(3){
+    text-align: center;
+    padding-top: 12px;
+}
+.cell:nth-child(3) div{
+    border-bottom: 2px solid gray;
+}
+
+.flight-data div:last-child b{
+    display: inline-block;
+    width: 50%;
+    padding-bottom: 3px;
+}
+
+
+/* to edit the update and delete button */
+div[class~="row"]>div:last-child button{
+    display: inline-block;
+    width: 48%;
+    margin: 12px 0px 0px;
+}
+
+
+
+
+div[class~="row"] >div:last-child{
+    /* border: 2px solid darkmagenta; */
+    /* text-align: center; */
+    /* background-color: var(--colors2); */
+    background-color: #5f72782e;
+    border-radius: 20px;
+    display: inline-block;
+    flex: auto;
+}
+div[class~="row"] div button{
+    /* width: 47%; */
+    /* padding: 30px; */
+    margin-top: 20px auto;
+}
+div[class~="row"] div form{
+    display: inline;
+}
+
+.cell{
+    /* width: 100%; */
+    /* display: inline-flex; */
+    flex: auto;
+}
+
+div[class~='update-data']{
+    display: none;
+}
+/* div[class~='update-data'] */

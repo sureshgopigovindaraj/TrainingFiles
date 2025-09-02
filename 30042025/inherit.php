@@ -1,0 +1,9 @@
+<?php
+    // Inheritance
+
+
+    // class
+
+
+
+?>

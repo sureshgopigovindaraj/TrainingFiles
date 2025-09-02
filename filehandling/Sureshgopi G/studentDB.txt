@@ -1,0 +1,8 @@
+student1|name-suresh,ID-1,Dept-CSE,address-1/88 salem|subject|Tamil-50,English-70,Maths-80,science-90
+student2|name-Gopi,ID-2,Dept-ECE|marks|Tamil-90,English-67,Maths-97
+student3|name-Prakash,ID-3,Dept-MECH|subject|Tamil-54,English-56,Maths-89
+student4|name-Aadhi,ID-4,Dept-CIVIL|subject|Tamil-87,English-67,Maths-87
+student5|name-Jaya,ID-5,Dept-CSE|subject|Tamil-98,English-76,Maths-54
+student6|name-Jaya,ID-6,Dept-EEE,age-50|subject|Tamil-98,English-76,Maths-54,physics-78
+student7|name-Jaya,ID-6,Dept-EEE,age-50|subject|Tamil-98,English-76,Maths-54,physics-78
+student8|name-suresh,ID-1,Dept-CSE|subject|Tamil-50,English-70,Maths-80,science-90

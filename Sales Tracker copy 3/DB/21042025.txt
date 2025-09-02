@@ -1,0 +1,155 @@
+
+Setting environment for using XAMPP for Windows.
+Ajay G@DESKTOP-EHCCUNJ c:\xampp
+# mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 13
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use sales_tracker;
+Database changed
+MariaDB [sales_tracker]> show tables;
++-------------------------+
+| Tables_in_sales_tracker |
++-------------------------+
+| customer_details        |
+| order_details           |
+| product_category        |
+| product_details         |
++-------------------------+
+4 rows in set (0.048 sec)
+
+MariaDB [sales_tracker]> create table admin_details(
+    -> admin_id int primary key auto_increment,
+    -> first_name varchar(20) not null,
+    -> last_name varchar(20),
+    -> phone_number char(10) not null Unique,
+    -> email_address varchar(25) unique not null);
+Query OK, 0 rows affected (0.296 sec)
+
+MariaDB [sales_tracker]> desc admin_details;
++---------------+-------------+------+-----+---------+----------------+
+| Field         | Type        | Null | Key | Default | Extra          |
++---------------+-------------+------+-----+---------+----------------+
+| admin_id      | int(11)     | NO   | PRI | NULL    | auto_increment |
+| first_name    | varchar(20) | NO   |     | NULL    |                |
+| last_name     | varchar(20) | YES  |     | NULL    |                |
+| phone_number  | char(10)    | NO   | UNI | NULL    |                |
+| email_address | varchar(25) | NO   | UNI | NULL    |                |
++---------------+-------------+------+-----+---------+----------------+
+5 rows in set (0.100 sec)
+
+MariaDB [sales_tracker]> insert into admin_details(first_name,last_name,phone_number,email_address,;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1
+MariaDB [sales_tracker]> alter table add column password char(15) not null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'add column password char(15) not null' at line 1
+MariaDB [sales_tracker]> alter table admin_details add column password char(15) not null;
+Query OK, 0 rows affected (0.174 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [sales_tracker]> desc admin_details;
++---------------+-------------+------+-----+---------+----------------+
+| Field         | Type        | Null | Key | Default | Extra          |
++---------------+-------------+------+-----+---------+----------------+
+| admin_id      | int(11)     | NO   | PRI | NULL    | auto_increment |
+| first_name    | varchar(20) | NO   |     | NULL    |                |
+| last_name     | varchar(20) | YES  |     | NULL    |                |
+| phone_number  | char(10)    | NO   | UNI | NULL    |                |
+| email_address | varchar(25) | NO   | UNI | NULL    |                |
+| password      | char(15)    | NO   |     | NULL    |                |
++---------------+-------------+------+-----+---------+----------------+
+6 rows in set (0.029 sec)
+
+MariaDB [sales_tracker]> insert into admin_details(first_name,last_name,phone_number,email_address,password)
+    -> values(
+    -> sureshgopi,
+    -> g
+    -> ,
+    -> 9360128982,
+    -> sureshgopigovindaraj@gmail.com,
+    -> 12345);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '@gmail.com,
+12345)' at line 7
+MariaDB [sales_tracker]> insert into admin_details(first_name,last_name,phone_number,email_address,password)
+    -> values(
+    -> "sureshgopi",
+    -> "g",
+    -> 9360128982,
+    -> "sureshgopigovindaraj@gmail.com",
+    -> 12345);
+Query OK, 1 row affected, 1 warning (0.079 sec)
+
+MariaDB [sales_tracker]> select * from admin_details;
++----------+------------+-----------+--------------+---------------------------+----------+
+| admin_id | first_name | last_name | phone_number | email_address             | password |
++----------+------------+-----------+--------------+---------------------------+----------+
+|        1 | sureshgopi | g         | 9360128982   | sureshgopigovindaraj@gmai | 12345    |
++----------+------------+-----------+--------------+---------------------------+----------+
+1 row in set (0.001 sec)
+
+MariaDB [sales_tracker]> insert into admin_details(first_name,last_name,phone_number,email_address,password)
+    -> values(
+    -> "prakash",
+    -> "g",
+    -> 9876543210,
+    -> "prakash@gmail.com",
+    -> 0987654321);
+Query OK, 1 row affected (0.106 sec)
+
+MariaDB [sales_tracker]> select * from admin_details;
++----------+------------+-----------+--------------+---------------------------+-----------+
+| admin_id | first_name | last_name | phone_number | email_address             | password  |
++----------+------------+-----------+--------------+---------------------------+-----------+
+|        1 | sureshgopi | g         | 9360128982   | sureshgopigovindaraj@gmai | 12345     |
+|        2 | prakash    | g         | 9876543210   | prakash@gmail.com         | 987654321 |
++----------+------------+-----------+--------------+---------------------------+-----------+
+2 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> alter table admin_details modify column email_address varchar(35) not null unique;
+Query OK, 0 rows affected, 1 warning (0.269 sec)
+Records: 0  Duplicates: 0  Warnings: 1
+
+MariaDB [sales_tracker]> desc admin_details;
++---------------+-------------+------+-----+---------+----------------+
+| Field         | Type        | Null | Key | Default | Extra          |
++---------------+-------------+------+-----+---------+----------------+
+| admin_id      | int(11)     | NO   | PRI | NULL    | auto_increment |
+| first_name    | varchar(20) | NO   |     | NULL    |                |
+| last_name     | varchar(20) | YES  |     | NULL    |                |
+| phone_number  | char(10)    | NO   | UNI | NULL    |                |
+| email_address | varchar(35) | NO   | UNI | NULL    |                |
+| password      | char(15)    | NO   |     | NULL    |                |
++---------------+-------------+------+-----+---------+----------------+
+6 rows in set (0.028 sec)
+
+MariaDB [sales_tracker]> select * from admin_details;
++----------+------------+-----------+--------------+---------------------------+-----------+
+| admin_id | first_name | last_name | phone_number | email_address             | password  |
++----------+------------+-----------+--------------+---------------------------+-----------+
+|        1 | sureshgopi | g         | 9360128982   | sureshgopigovindaraj@gmai | 12345     |
+|        2 | prakash    | g         | 9876543210   | prakash@gmail.com         | 987654321 |
++----------+------------+-----------+--------------+---------------------------+-----------+
+2 rows in set (0.001 sec)
+
+MariaDB [sales_tracker]> update admin_details set email_address = "sureshgopigovindaraj@gmail.com where admin_id = 1;
+    "> ;
+    "> ";
+ERROR 1062 (23000): Duplicate entry 'sureshgopigovindaraj@gmail.com wher' for key 'email_address'
+MariaDB [sales_tracker]> update admin_details set email_address = "sureshgopigovindaraj@gmail.com" where admin_id = 1;
+Query OK, 1 row affected (0.080 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [sales_tracker]> select * from admin_details;
++----------+------------+-----------+--------------+--------------------------------+-----------+
+| admin_id | first_name | last_name | phone_number | email_address                  | password  |
++----------+------------+-----------+--------------+--------------------------------+-----------+
+|        1 | sureshgopi | g         | 9360128982   | sureshgopigovindaraj@gmail.com | 12345     |
+|        2 | prakash    | g         | 9876543210   | prakash@gmail.com              | 987654321 |
++----------+------------+-----------+--------------+--------------------------------+-----------+
+2 rows in set (0.000 sec)
+
+MariaDB [sales_tracker]>
